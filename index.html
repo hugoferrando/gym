@@ -1776,7 +1776,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v32</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v33</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -3311,6 +3311,8 @@ function prevAbsStep() {
 
 const VOLUME_START = new Date('2026-11-30T00:00:00');
 const BLOCK_WEEKS = 6;
+// Séances loguées avant ce moment = schéma du bloc lourd (6-8 reps)
+const HEAVY_END = new Date('2026-11-28T14:30:00+01:00');
 function getBlockWeek() {
   const msPerWeek = 7 * 24 * 60 * 60 * 1000;
   return Math.min(Math.max(Math.ceil((new Date() - VOLUME_START + 1) / msPerWeek), 1), BLOCK_WEEKS);
@@ -3507,7 +3509,7 @@ function renderExercises(w) {
     const effectiveSets = deloadMode ? Math.max(1, ex.sets - 1) : ex.sets;
     let lastMaxW = lastDone.reduce((m, st) => Math.max(m, parseFloat(st.weight) || 0), 0);
     // Passage bloc lourd (6-8) → bloc volume (10-12) : −10 % sur les composés, arrondi au cran inférieur
-    if (lastMaxW > 0 && ex.fromHeavy && lastEx && lastEx._ts && lastEx._ts < VOLUME_START.getTime()) {
+    if (lastMaxW > 0 && ex.fromHeavy && lastEx && lastEx._ts && lastEx._ts < HEAVY_END.getTime()) {
       const step = /haltère|dumbbell/i.test(ex.name) || /_db$/.test(ex.id) ? 2 : 2.5;
       lastMaxW = Math.max(step, Math.floor((lastMaxW * 0.9) / step) * step);
     }
@@ -6270,7 +6272,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v32';
+const APP_VERSION = 'v33';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
