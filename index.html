@@ -1776,7 +1776,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 4 · Bloc Lourd</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Force-Hypertrophie · 6-8 reps <span style="opacity:0.5;">· v30</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Force-Hypertrophie · 6-8 reps <span style="opacity:0.5;">· v31</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -2675,7 +2675,8 @@ const WORKOUTS = {
       { id: 'bench_b', name: 'Développé Couché Machine', sets: 3, reps: 10, weight: '25 kg/côté', rpe: '8', note: 'MODÉRÉ 8-10 · Milieu de pec', restTimer: 120, swapWith: 'hammer_bench' },
       { id: 'hammer_bench', name: 'Hammer Strength Iso-Lateral Bench', sets: 3, reps: 10, weight: '30 kg/côté', rpe: '8', note: 'MODÉRÉ 8-10 · Bras indépendants · À plat', hidden: true, restTimer: 120, swapWith: 'chest_press' },
       { id: 'chest_press', name: 'Chest Press Technogym', sets: 3, reps: 10, weight: '60 kg', rpe: '8', note: 'MODÉRÉ 8-10 · À plat', hidden: true, restTimer: 120, swapWith: 'bench_db' },
-      { id: 'bench_db', name: 'Développé Couché Haltères', sets: 3, reps: 10, weight: '24 kg', rpe: '8', note: '⚙️ Calibration · MODÉRÉ 8-10 · Banc plat · Poids par haltère · Descends jusqu\'à l\'étirement du pec', hidden: true, restTimer: 120, swapWith: 'bench_b' },
+      { id: 'bench_db', name: 'Développé Couché Haltères', sets: 3, reps: 10, weight: '24 kg', rpe: '8', note: '⚙️ Calibration · MODÉRÉ 8-10 · Banc plat · Poids par haltère · Descends jusqu\'à l\'étirement du pec', hidden: true, restTimer: 120, swapWith: 'bench_smith' },
+      { id: 'bench_smith', name: 'Développé Couché Smith', sets: 3, reps: 10, weight: '25 kg/côté', rpe: '8', note: '⚙️ Calibration · MODÉRÉ 8-10 · Banc plat · Poids par côté · Barre au bas des pecs', hidden: true, restTimer: 120, swapWith: 'bench_b' },
       { id: 'rowH', name: 'Tirage Horizontal', sets: 3, reps: 10, weight: '60 kg', rpe: '8', note: 'MODÉRÉ 8-10 · Omoplates serrées · Pause 1s contre le ventre', restTimer: 120 },
       { id: 'lat_cable', name: 'Élévations Latérales Poulie', sets: 4, reps: 12, weight: '5 kg', rpe: '9', note: 'Unilatéral · 12 reps par bras · Dernière série jusqu\'à l\'échec', restTimer: 90, swapWith: 'lat_mach' },
       { id: 'lat_mach', name: 'Élévations Latérales Machine', sets: 4, reps: 12, weight: '35 kg', rpe: '9', note: 'Dos calé · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 90, swapWith: 'lat' },
@@ -6206,7 +6207,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v30';
+const APP_VERSION = 'v31';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
