@@ -1775,12 +1775,12 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
-          <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 4 · Bloc Lourd</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Force-Hypertrophie · 6-8 reps <span style="opacity:0.5;">· v31</span></div>
+          <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v32</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
-          <div style="font-size:11px;color:var(--text-dim);font-weight:500;">/ 8 sem.</div>
+          <div style="font-size:11px;color:var(--text-dim);font-weight:500;">/ 6 sem.</div>
         </div>
       </div>
       <div style="height:4px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;margin-bottom:14px;">
@@ -1800,9 +1800,13 @@
           <div style="width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px rgba(48,209,88,0.6);"></div>
           <div style="font-size:12px;color:var(--text-mid);">Ph.3 &#10003;</div>
         </div>
-        <div onclick="showPhaseDetail('phase4')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(10,132,255,0.08);border:1px solid rgba(10,132,255,0.25);border-radius:12px;padding:9px 6px;cursor:pointer;" ontouchstart="this.style.opacity=0.6" ontouchend="this.style.opacity=1">
+        <div onclick="showPhaseDetail('phase4')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:9px 6px;cursor:pointer;" ontouchstart="this.style.opacity=0.6" ontouchend="this.style.opacity=1">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px rgba(48,209,88,0.6);"></div>
+          <div style="font-size:12px;color:var(--text-mid);">Ph.4 &#10003;</div>
+        </div>
+        <div onclick="showPhaseDetail('phase5')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(10,132,255,0.08);border:1px solid rgba(10,132,255,0.25);border-radius:12px;padding:9px 6px;cursor:pointer;" ontouchstart="this.style.opacity=0.6" ontouchend="this.style.opacity=1">
           <div style="width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px rgba(10,132,255,0.7);animation:pulse 2s infinite;"></div>
-          <div style="font-size:12px;color:var(--accent);font-weight:600;">Ph.4 &#128293;</div>
+          <div style="font-size:12px;color:var(--accent);font-weight:600;">Ph.5 &#128170;</div>
         </div>
       </div>
     </div>
@@ -2194,6 +2198,10 @@
   <div id="deload-banner" style="display:none;align-items:center;gap:8px;margin:0 16px 12px;padding:9px 14px;background:rgba(255,159,10,0.14);border:1px solid rgba(255,159,10,0.35);border-radius:12px;">
     <span style="font-size:14px;">🪫</span>
     <span style="font-size:12px;font-weight:600;color:#ff9f0a;">Mode Deload · −1 série · reste à RPE 6-7, ne force pas</span>
+  </div>
+  <div id="calib-banner" style="display:none;align-items:center;gap:8px;margin:0 16px 12px;padding:9px 14px;background:rgba(10,132,255,0.12);border:1px solid rgba(10,132,255,0.35);border-radius:12px;">
+    <span style="font-size:14px;">⚙️</span>
+    <span style="font-size:12px;font-weight:600;color:var(--accent);">Semaine 1 · Calibrage · tout à RPE 7, trouve tes charges pour 10-12 reps</span>
   </div>
   <div class="exercises-list" id="exercises-list"></div>
 </div>
@@ -2667,67 +2675,67 @@ const WORKOUTS = {
     tag: 'Upper A',
     name: 'Poitrine + Dos',
     exercises: [
-      { id: 'incline_smith', name: 'Développé Incliné Smith', sets: 3, reps: 8, weight: '25 kg/côté', rpe: '8', note: 'LOURD 6-8 · Banc à 30° · Poids par côté · 2 séries d\'échauffement avant', restTimer: 180, swapWith: 'hammer_incline' },
-      { id: 'hammer_incline', name: 'Hammer Strength Iso-Lateral Incline', sets: 3, reps: 8, weight: '25 kg/côté', rpe: '8', note: 'LOURD 6-8 · Bras indépendants · Haut de pec', hidden: true, restTimer: 180, swapWith: 'incline_db' },
-      { id: 'incline_db', name: 'Développé Incliné Haltères', sets: 3, reps: 8, weight: '24 kg', rpe: '8', note: 'LOURD 6-8 · Banc à 30° · Poids par haltère', hidden: true, restTimer: 180, swapWith: 'incline_smith' },
-      { id: 'rowV', name: 'Tirage Vertical', sets: 3, reps: 8, weight: '70 kg', rpe: '8', note: 'LOURD 6-8 · Prise large · Barre à la clavicule', restTimer: 150, swapWith: 'pullup' },
-      { id: 'pullup', name: 'Tractions Lestées', sets: 3, reps: 8, weight: '6 kg', rpe: '8', note: 'LOURD 6-8 · Lest ceinture · Coudes vers les hanches', hidden: true, restTimer: 180, swapWith: 'rowV' },
-      { id: 'bench_b', name: 'Développé Couché Machine', sets: 3, reps: 10, weight: '25 kg/côté', rpe: '8', note: 'MODÉRÉ 8-10 · Milieu de pec', restTimer: 120, swapWith: 'hammer_bench' },
-      { id: 'hammer_bench', name: 'Hammer Strength Iso-Lateral Bench', sets: 3, reps: 10, weight: '30 kg/côté', rpe: '8', note: 'MODÉRÉ 8-10 · Bras indépendants · À plat', hidden: true, restTimer: 120, swapWith: 'chest_press' },
-      { id: 'chest_press', name: 'Chest Press Technogym', sets: 3, reps: 10, weight: '60 kg', rpe: '8', note: 'MODÉRÉ 8-10 · À plat', hidden: true, restTimer: 120, swapWith: 'bench_db' },
-      { id: 'bench_db', name: 'Développé Couché Haltères', sets: 3, reps: 10, weight: '24 kg', rpe: '8', note: '⚙️ Calibration · MODÉRÉ 8-10 · Banc plat · Poids par haltère · Descends jusqu\'à l\'étirement du pec', hidden: true, restTimer: 120, swapWith: 'bench_smith' },
-      { id: 'bench_smith', name: 'Développé Couché Smith', sets: 3, reps: 10, weight: '25 kg/côté', rpe: '8', note: '⚙️ Calibration · MODÉRÉ 8-10 · Banc plat · Poids par côté · Barre au bas des pecs', hidden: true, restTimer: 120, swapWith: 'bench_b' },
-      { id: 'rowH', name: 'Tirage Horizontal', sets: 3, reps: 10, weight: '60 kg', rpe: '8', note: 'MODÉRÉ 8-10 · Omoplates serrées · Pause 1s contre le ventre', restTimer: 120 },
-      { id: 'lat_cable', name: 'Élévations Latérales Poulie', sets: 4, reps: 12, weight: '5 kg', rpe: '9', note: 'Unilatéral · 12 reps par bras · Dernière série jusqu\'à l\'échec', restTimer: 90, swapWith: 'lat_mach' },
-      { id: 'lat_mach', name: 'Élévations Latérales Machine', sets: 4, reps: 12, weight: '35 kg', rpe: '9', note: 'Dos calé · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 90, swapWith: 'lat' },
-      { id: 'lat', name: 'Élévations Latérales', sets: 4, reps: 12, weight: '10 kg', rpe: '9', note: 'Haltères · Assis · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 90, swapWith: 'lat_cable' },
-      { id: 'face_pull', name: 'Face Pull', sets: 3, reps: 12, weight: '40 kg', rpe: '9', note: 'Poulie haute · Coudes hauts · Arrière d\'épaule', restTimer: 90 },
-      { id: 'curl_a_cable', name: 'Curl Marteau Poulie', sets: 3, reps: 10, weight: '20 kg', rpe: '9', note: 'Corde à la poulie basse · Prise neutre · Bras tendu en bas', supersetWith: 'tri_high', restTimer: 0, swapWith: 'curl' },
-      { id: 'curl', name: 'Curl Marteau', sets: 3, reps: 10, weight: '14 kg', rpe: '9', note: 'Haltères · Prise neutre', hidden: true, supersetWith: 'tri_high', restTimer: 0, swapWith: 'curl_a_cable' },
-      { id: 'tri_high', name: 'Triceps Poulie Haute', sets: 3, reps: 10, weight: '35 kg', rpe: '9', note: 'Barre · Coudes collés au corps · Chefs latéral et médial', supersetWith: 'tri_oh', restTimer: 0 },
-      { id: 'tri_oh', name: 'Extension Nuque Poulie', sets: 3, reps: 10, weight: '17.5 kg', rpe: '9', note: 'Corde · Dos à la poulie · Coudes fixes · Étirement complet derrière la tête', supersetStart: true, restTimer: 90, swapWith: 'tri_oh_db' },
-      { id: 'tri_oh_db', name: 'Extension Nuque Haltère', sets: 3, reps: 10, weight: '16 kg', rpe: '9', note: '⚙️ Calibration · Assis, 1 haltère à 2 mains', hidden: true, supersetStart: true, restTimer: 90, swapWith: 'tri_oh' },
+      { id: 'incline_smith', name: 'Développé Incliné Smith', sets: 4, reps: 10, weight: '22.5 kg/côté', rpe: '8', note: '10-12 reps · Banc à 30° · Poids par côté · 1-2 séries d\'échauffement avant', restTimer: 150, swapWith: 'hammer_incline', fromHeavy: true },
+      { id: 'hammer_incline', name: 'Hammer Strength Iso-Lateral Incline', sets: 4, reps: 10, weight: '22.5 kg/côté', rpe: '8', note: '10-12 reps · Bras indépendants · Haut de pec', hidden: true, restTimer: 150, swapWith: 'incline_db', fromHeavy: true },
+      { id: 'incline_db', name: 'Développé Incliné Haltères', sets: 4, reps: 10, weight: '22 kg', rpe: '8', note: '10-12 reps · Banc à 30° · Poids par haltère', hidden: true, restTimer: 150, swapWith: 'incline_smith', fromHeavy: true },
+      { id: 'rowV', name: 'Tirage Vertical', sets: 4, reps: 10, weight: '62.5 kg', rpe: '8', note: '10-12 reps · Prise large · Barre à la clavicule · Étirement complet en haut', restTimer: 120, swapWith: 'pullup', fromHeavy: true },
+      { id: 'pullup', name: 'Tractions Lestées', sets: 4, reps: 10, weight: '0 kg', rpe: '8', note: '10-12 reps · Poids du corps, lest si 12 reps faciles', hidden: true, restTimer: 150, swapWith: 'rowV', fromHeavy: true },
+      { id: 'bench_b', name: 'Développé Couché Machine', sets: 3, reps: 12, weight: '25 kg/côté', rpe: '8', note: '10-12 reps · Milieu de pec', restTimer: 120, swapWith: 'hammer_bench' },
+      { id: 'hammer_bench', name: 'Hammer Strength Iso-Lateral Bench', sets: 3, reps: 12, weight: '27.5 kg/côté', rpe: '8', note: '10-12 reps · Bras indépendants · À plat', hidden: true, restTimer: 120, swapWith: 'chest_press' },
+      { id: 'chest_press', name: 'Chest Press Technogym', sets: 3, reps: 12, weight: '55 kg', rpe: '8', note: '10-12 reps · À plat', hidden: true, restTimer: 120, swapWith: 'bench_db' },
+      { id: 'bench_db', name: 'Développé Couché Haltères', sets: 3, reps: 12, weight: '22 kg', rpe: '8', note: '⚙️ Calibration · 10-12 reps · Banc plat · Poids par haltère · Descends jusqu\'à l\'étirement du pec', hidden: true, restTimer: 120, swapWith: 'bench_smith' },
+      { id: 'bench_smith', name: 'Développé Couché Smith', sets: 3, reps: 12, weight: '22.5 kg/côté', rpe: '8', note: '⚙️ Calibration · 10-12 reps · Banc plat · Poids par côté · Barre au bas des pecs', hidden: true, restTimer: 120, swapWith: 'bench_b' },
+      { id: 'rowH', name: 'Tirage Horizontal', sets: 3, reps: 12, weight: '55 kg', rpe: '8', note: '10-12 reps · Omoplates serrées · Pause 1s contre le ventre', restTimer: 120 },
+      { id: 'lat_cable', name: 'Élévations Latérales Poulie', sets: 4, reps: 15, weight: '5 kg', rpe: '9', note: 'Unilatéral · 12-15 reps par bras · Dernière série jusqu\'à l\'échec', restTimer: 60, swapWith: 'lat_mach' },
+      { id: 'lat_mach', name: 'Élévations Latérales Machine', sets: 4, reps: 15, weight: '30 kg', rpe: '9', note: '12-15 reps · Dos calé · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat' },
+      { id: 'lat', name: 'Élévations Latérales', sets: 4, reps: 15, weight: '8 kg', rpe: '9', note: '12-15 reps · Haltères · Assis · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_cable' },
+      { id: 'face_pull', name: 'Face Pull', sets: 3, reps: 15, weight: '40 kg', rpe: '9', note: '12-15 reps · Poulie haute · Coudes hauts · Tu dois sentir l\'arrière d\'épaule, pas les bras', restTimer: 60 },
+      { id: 'curl_a_cable', name: 'Curl Marteau Poulie', sets: 3, reps: 12, weight: '17.5 kg', rpe: '9', note: '10-12 reps · Corde à la poulie basse · Prise neutre · Bras tendu en bas', supersetWith: 'tri_high', restTimer: 0, swapWith: 'curl' },
+      { id: 'curl', name: 'Curl Marteau', sets: 3, reps: 12, weight: '12 kg', rpe: '9', note: '10-12 reps · Haltères · Prise neutre', hidden: true, supersetWith: 'tri_high', restTimer: 0, swapWith: 'curl_a_cable' },
+      { id: 'tri_high', name: 'Triceps Poulie Haute', sets: 3, reps: 12, weight: '32.5 kg', rpe: '9', note: '10-12 reps · Barre · Coudes collés au corps', supersetWith: 'tri_oh', restTimer: 0 },
+      { id: 'tri_oh', name: 'Extension Nuque Poulie', sets: 3, reps: 12, weight: '15 kg', rpe: '9', note: '10-12 reps · Corde · Dos à la poulie · Étirement complet derrière la tête', supersetStart: true, restTimer: 75, swapWith: 'tri_oh_db' },
+      { id: 'tri_oh_db', name: 'Extension Nuque Haltère', sets: 3, reps: 12, weight: '14 kg', rpe: '9', note: '⚙️ Calibration · Assis, 1 haltère à 2 mains', hidden: true, supersetStart: true, restTimer: 75, swapWith: 'tri_oh' },
     ]
   },
   upperB: {
     tag: 'Upper B',
     name: 'Épaules + Dos + Bras',
     exercises: [
-      { id: 'ohp', name: 'Dumbbell OHP', sets: 3, reps: 8, weight: '20 kg', rpe: '8', note: 'LOURD 6-8 · 2 séries d\'échauffement avant', restTimer: 180, swapWith: 'ohp_mach' },
-      { id: 'ohp_mach', name: 'Développé Épaules Machine', sets: 3, reps: 8, weight: '50 kg', rpe: '8', note: 'LOURD 6-8 · Dossier vertical', hidden: true, restTimer: 180, swapWith: 'ohp' },
-      { id: 'csr', name: 'Chest Supported Row', sets: 3, reps: 8, weight: '50 kg/côté', rpe: '8', note: '⚙️ Calibration · LOURD 6-8 · Poitrine calée · Épaisseur du dos', restTimer: 150, swapWith: 'row_db' },
-      { id: 'row_db', name: 'Rowing Haltère Unilatéral', sets: 3, reps: 8, weight: '30 kg', rpe: '8', note: '⚙️ Calibration · LOURD 6-8 · Genou sur le banc · 8 reps par bras', hidden: true, restTimer: 150, swapWith: 'iso_row' },
-      { id: 'iso_row', name: 'Hammer Strength Iso-Lateral Row', sets: 3, reps: 8, weight: '30 kg/côté', rpe: '8', note: '⚙️ Calibration · LOURD 6-8 · Poitrine contre le pad · Bras indépendants · Coudes le long du corps', hidden: true, restTimer: 150, swapWith: 'csr' },
-      { id: 'bon_incline_db', name: 'Développé Incliné Haltères', sets: 3, reps: 10, weight: '22 kg', rpe: '8', note: 'MODÉRÉ 8-10 · Banc à 30° · Poids par haltère · 2e séance haut de pec', restTimer: 120, swapWith: 'bon_incline_mach' },
-      { id: 'bon_incline_mach', name: 'Développé Incliné Machine', sets: 3, reps: 10, weight: '30 kg', rpe: '8', note: 'MODÉRÉ 8-10 · Haut de pec', hidden: true, restTimer: 120, swapWith: 'incline_smith_b' },
-      { id: 'incline_smith_b', name: 'Développé Incliné Smith', sets: 3, reps: 10, weight: '30 kg/côté', rpe: '8', note: '⚙️ Calibration · MODÉRÉ 8-10 · Banc à 30° · Poids par côté · ~10 % de moins qu\'en Upper A', hidden: true, restTimer: 120, swapWith: 'bon_incline_db' },
-      { id: 'rowV_n', name: 'Tirage Vertical Prise Neutre', sets: 3, reps: 10, weight: '60 kg', rpe: '8', note: '⚙️ Calibration · MODÉRÉ 8-10 · Poignée neutre · Étirement complet en haut', restTimer: 120, swapWith: 'pulldown_uni' },
-      { id: 'pulldown_uni', name: 'Tirage Vertical Unilatéral', sets: 3, reps: 10, weight: '25 kg', rpe: '8', note: '⚙️ Calibration · MODÉRÉ 8-10 · 10 reps par bras', hidden: true, restTimer: 120, swapWith: 'rowV_n' },
-      { id: 'lat_b_mach', name: 'Élévations Latérales Machine', sets: 4, reps: 12, weight: '35 kg', rpe: '9', note: 'Dos calé · Dernière série jusqu\'à l\'échec', restTimer: 90, swapWith: 'lat_b' },
-      { id: 'lat_b', name: 'Élévations Latérales', sets: 4, reps: 12, weight: '10 kg', rpe: '9', note: 'Haltères · Assis · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 90, swapWith: 'lat_b_mach' },
-      { id: 'oiseau_b', name: 'Oiseau / Reverse Pec Dec', sets: 3, reps: 12, weight: '30 kg', rpe: '9', note: 'Arrière d\'épaule · Bras presque tendus · Pas d\'élan', restTimer: 90, swapWith: 'oiseau_b_cable' },
-      { id: 'oiseau_b_cable', name: 'Oiseau Poulie Croisée', sets: 3, reps: 12, weight: '5 kg', rpe: '9', note: '⚙️ Calibration · Câbles croisés · Arrière d\'épaule', hidden: true, restTimer: 90, swapWith: 'oiseau_b' },
-      { id: 'shrugs_b', name: 'Shrugs Haltères', sets: 3, reps: 10, weight: '28 kg', rpe: '9', note: 'Pause 1s en haut · Étirement complet en bas', restTimer: 90, swapWith: 'shrugs_b_mach' },
-      { id: 'shrugs_b_mach', name: 'Shrugs Machine', sets: 3, reps: 10, weight: '40 kg', rpe: '9', note: '⚙️ Calibration · Pause 1s en haut', hidden: true, restTimer: 90, swapWith: 'shrugs_b' },
-      { id: 'curl_cable', name: 'Curl Poulie Basse', sets: 3, reps: 10, weight: '45 kg', rpe: '9', note: 'Barre droite · Supination · Bras complètement tendu en bas', supersetWith: 'tri_high', restTimer: 0 },
-      { id: 'tri_high', name: 'Triceps Poulie Haute', sets: 3, reps: 10, weight: '35 kg', rpe: '9', note: 'Barre · Coudes collés au corps · Chefs latéral et médial', supersetWith: 'tri_oh', restTimer: 0, swapWith: 'tri_low' },
-      { id: 'tri_low', name: 'Triceps Poulie Basse', sets: 3, reps: 10, weight: '35 kg', rpe: '9', hidden: true, supersetWith: 'tri_oh', restTimer: 0, swapWith: 'tri_high' },
-      { id: 'tri_oh', name: 'Extension Nuque Poulie', sets: 3, reps: 10, weight: '17.5 kg', rpe: '9', note: 'Corde · Dos à la poulie · Coudes fixes · Étirement complet derrière la tête', supersetStart: true, restTimer: 90 },
+      { id: 'ohp', name: 'Dumbbell OHP', sets: 4, reps: 10, weight: '18 kg', rpe: '8', note: '10-12 reps · 1-2 séries d\'échauffement avant', restTimer: 150, swapWith: 'ohp_mach', fromHeavy: true },
+      { id: 'ohp_mach', name: 'Développé Épaules Machine', sets: 4, reps: 10, weight: '45 kg', rpe: '8', note: '10-12 reps · Dossier vertical', hidden: true, restTimer: 150, swapWith: 'ohp', fromHeavy: true },
+      { id: 'csr', name: 'Chest Supported Row', sets: 4, reps: 10, weight: '45 kg/côté', rpe: '8', note: '10-12 reps · Poitrine calée · Épaisseur du dos', restTimer: 120, swapWith: 'row_db', fromHeavy: true },
+      { id: 'row_db', name: 'Rowing Haltère Unilatéral', sets: 4, reps: 10, weight: '28 kg', rpe: '8', note: '10-12 reps · Genou sur le banc · Reps par bras', hidden: true, restTimer: 120, swapWith: 'iso_row', fromHeavy: true },
+      { id: 'iso_row', name: 'Hammer Strength Iso-Lateral Row', sets: 4, reps: 10, weight: '27.5 kg/côté', rpe: '8', note: '10-12 reps · Poitrine contre le pad · Coudes le long du corps', hidden: true, restTimer: 120, swapWith: 'csr', fromHeavy: true },
+      { id: 'bon_incline_db', name: 'Développé Incliné Haltères', sets: 3, reps: 12, weight: '20 kg', rpe: '8', note: '10-12 reps · Banc à 30° · Poids par haltère · 2e séance haut de pec', restTimer: 120, swapWith: 'bon_incline_mach' },
+      { id: 'bon_incline_mach', name: 'Développé Incliné Machine', sets: 3, reps: 12, weight: '27.5 kg', rpe: '8', note: '10-12 reps · Haut de pec', hidden: true, restTimer: 120, swapWith: 'incline_smith_b' },
+      { id: 'incline_smith_b', name: 'Développé Incliné Smith', sets: 3, reps: 12, weight: '20 kg/côté', rpe: '8', note: '10-12 reps · Banc à 30° · Poids par côté', hidden: true, restTimer: 120, swapWith: 'bon_incline_db' },
+      { id: 'rowV_n', name: 'Tirage Vertical Prise Neutre', sets: 3, reps: 12, weight: '55 kg', rpe: '8', note: '10-12 reps · Poignée neutre · Étirement complet en haut', restTimer: 120, swapWith: 'pulldown_uni' },
+      { id: 'pulldown_uni', name: 'Tirage Vertical Unilatéral', sets: 3, reps: 12, weight: '22.5 kg', rpe: '8', note: '10-12 reps par bras', hidden: true, restTimer: 120, swapWith: 'rowV_n' },
+      { id: 'lat_b_mach', name: 'Élévations Latérales Machine', sets: 4, reps: 15, weight: '30 kg', rpe: '9', note: '12-15 reps · Dos calé · Dernière série jusqu\'à l\'échec', restTimer: 60, swapWith: 'lat_b' },
+      { id: 'lat_b', name: 'Élévations Latérales', sets: 4, reps: 15, weight: '8 kg', rpe: '9', note: '12-15 reps · Haltères · Assis · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_b_mach' },
+      { id: 'oiseau_b', name: 'Oiseau / Reverse Pec Dec', sets: 4, reps: 15, weight: '27.5 kg', rpe: '9', note: '12-15 reps · Arrière d\'épaule · Bras presque tendus · Pas d\'élan', restTimer: 60, swapWith: 'oiseau_b_cable' },
+      { id: 'oiseau_b_cable', name: 'Oiseau Poulie Croisée', sets: 4, reps: 15, weight: '5 kg', rpe: '9', note: '⚙️ Calibration · 12-15 reps · Câbles croisés', hidden: true, restTimer: 60, swapWith: 'oiseau_b' },
+      { id: 'shrugs_b', name: 'Shrugs Haltères', sets: 3, reps: 12, weight: '26 kg', rpe: '9', note: '10-12 reps · Pause 1s en haut · Étirement complet en bas', restTimer: 60, swapWith: 'shrugs_b_mach' },
+      { id: 'shrugs_b_mach', name: 'Shrugs Machine', sets: 3, reps: 12, weight: '40 kg', rpe: '9', note: '⚙️ Calibration · Pause 1s en haut', hidden: true, restTimer: 60, swapWith: 'shrugs_b' },
+      { id: 'curl_cable', name: 'Curl Poulie Basse', sets: 3, reps: 12, weight: '40 kg', rpe: '9', note: '10-12 reps · Barre droite · Supination · Bras complètement tendu en bas', supersetWith: 'tri_high', restTimer: 0 },
+      { id: 'tri_high', name: 'Triceps Poulie Haute', sets: 3, reps: 12, weight: '32.5 kg', rpe: '9', note: '10-12 reps · Barre · Coudes collés au corps', supersetWith: 'tri_oh', restTimer: 0, swapWith: 'tri_low' },
+      { id: 'tri_low', name: 'Triceps Poulie Basse', sets: 3, reps: 12, weight: '32.5 kg', rpe: '9', hidden: true, supersetWith: 'tri_oh', restTimer: 0, swapWith: 'tri_high' },
+      { id: 'tri_oh', name: 'Extension Nuque Poulie', sets: 3, reps: 12, weight: '15 kg', rpe: '9', note: '10-12 reps · Corde · Dos à la poulie · Étirement complet derrière la tête', supersetStart: true, restTimer: 75 },
     ]
   },
   lower: {
     tag: 'Lower',
     name: 'Jambes',
     exercises: [
-      { id: 'rdl', name: 'Romanian Deadlift', sets: 4, reps: 8, weight: '27.5 kg/côté', rpe: '8', note: '⚠️ Toujours en premier · Lourd 6-8 reps · Dos plat', restTimer: 180, swapWith: 'rdl_db' },
-      { id: 'rdl_db', name: 'RDL Haltères', sets: 4, reps: 8, weight: '24 kg', rpe: '8', note: '⚙️ Calibration · Si la barre est prise · Poids par haltère', hidden: true, restTimer: 180, swapWith: 'rdl' },
-      { id: 'squat', name: 'Squat Smith', sets: 4, reps: 8, weight: '55 kg', rpe: '8', note: 'Lourd 6-8 reps · 2 séries d\'échauffement avant', restTimer: 180 },
-      { id: 'press', name: 'Leg Press', sets: 3, reps: 10, weight: '100 kg', rpe: '8', restTimer: 120 },
-      { id: 'curl_l', name: 'Leg Curl Assis', sets: 3, reps: 12, weight: '17.5 kg', rpe: '9', note: 'Assis plutôt qu\'allongé : plus de croissance des ischios', restTimer: 90, swapWith: 'curl_l_lying' },
-      { id: 'curl_l_lying', name: 'Leg Curl Allongé', sets: 3, reps: 12, weight: '30 kg', rpe: '9', note: '⚙️ Calibration · Si la machine assise est prise', hidden: true, restTimer: 90, swapWith: 'curl_l' },
-      { id: 'leg_ext', name: 'Leg Extension', sets: 3, reps: 12, weight: '75 kg', rpe: '8', note: 'Contraction 1s en haut · Descente contrôlée', restTimer: 90, swapWith: 'bulgarian' },
-      { id: 'bulgarian', name: 'Fentes Bulgares', sets: 3, reps: 10, weight: '10 kg/main', rpe: '8', note: '10 reps/jambe', hidden: true, restTimer: 90, swapWith: 'leg_ext' },
-      { id: 'calves', name: 'Mollets', sets: 3, reps: 15, weight: '50 kg', rpe: '9', note: 'Pause 1s en bas, talons étirés · Fin de série : demi-reps en bas jusqu\'à l\'échec', restTimer: 60 },
+      { id: 'rdl', name: 'Romanian Deadlift', sets: 4, reps: 10, weight: '25 kg/côté', rpe: '8', note: '⚠️ Toujours en premier · 10-12 reps · Dos plat · Descente lente', restTimer: 150, swapWith: 'rdl_db', fromHeavy: true },
+      { id: 'rdl_db', name: 'RDL Haltères', sets: 4, reps: 10, weight: '22 kg', rpe: '8', note: 'Si la barre est prise · Poids par haltère', hidden: true, restTimer: 150, swapWith: 'rdl', fromHeavy: true },
+      { id: 'squat', name: 'Squat Smith', sets: 4, reps: 10, weight: '50 kg', rpe: '8', note: '10-12 reps · 1-2 séries d\'échauffement avant · Descends sous la parallèle', restTimer: 150, fromHeavy: true },
+      { id: 'press', name: 'Leg Press', sets: 3, reps: 12, weight: '90 kg', rpe: '8', note: '10-12 reps · Amplitude complète', restTimer: 120 },
+      { id: 'curl_l', name: 'Leg Curl Assis', sets: 4, reps: 12, weight: '17.5 kg', rpe: '9', note: '10-12 reps · Assis plutôt qu\'allongé : plus de croissance des ischios', restTimer: 90, swapWith: 'curl_l_lying' },
+      { id: 'curl_l_lying', name: 'Leg Curl Allongé', sets: 4, reps: 12, weight: '30 kg', rpe: '9', note: 'Si la machine assise est prise', hidden: true, restTimer: 90, swapWith: 'curl_l' },
+      { id: 'leg_ext', name: 'Leg Extension', sets: 3, reps: 15, weight: '65 kg', rpe: '9', note: '12-15 reps · Contraction 1s en haut · Descente contrôlée', restTimer: 75, swapWith: 'bulgarian' },
+      { id: 'bulgarian', name: 'Fentes Bulgares', sets: 3, reps: 12, weight: '10 kg/main', rpe: '8', note: '10-12 reps/jambe', hidden: true, restTimer: 90, swapWith: 'leg_ext' },
+      { id: 'calves', name: 'Mollets', sets: 4, reps: 15, weight: '50 kg', rpe: '9', note: 'Pause 1s en bas, talons étirés · Fin de série : demi-reps en bas jusqu\'à l\'échec', restTimer: 60 },
     ]
   },
   bonus: {
@@ -2775,6 +2783,8 @@ function updateDeloadUI() {
     if (kn) { kn.style.transform = deloadMode ? 'translateX(20px)' : 'translateX(0)'; kn.parentElement.style.background = deloadMode ? '#ff9f0a' : 'rgba(255,255,255,0.15)'; }
   }
   if (banner) banner.style.display = deloadMode ? 'flex' : 'none';
+  const cb = document.getElementById('calib-banner');
+  if (cb) cb.style.display = (!deloadMode && getBlockWeek() === 1) ? 'flex' : 'none';
 }
 
 function setGym(g) {
@@ -3299,12 +3309,15 @@ function prevAbsStep() {
   runAbsStep();
 }
 
-function updateProgramWeek() {
-  const BLOCK_START = new Date('2026-09-28');
-  const now = new Date();
+const VOLUME_START = new Date('2026-11-30T00:00:00');
+const BLOCK_WEEKS = 6;
+function getBlockWeek() {
   const msPerWeek = 7 * 24 * 60 * 60 * 1000;
-  const weekNum = Math.min(Math.max(Math.ceil((now - BLOCK_START + 1) / msPerWeek), 1), 8);
-  const pct = Math.round((weekNum / 8) * 100);
+  return Math.min(Math.max(Math.ceil((new Date() - VOLUME_START + 1) / msPerWeek), 1), BLOCK_WEEKS);
+}
+function updateProgramWeek() {
+  const weekNum = getBlockWeek();
+  const pct = Math.round((weekNum / BLOCK_WEEKS) * 100);
   const el = document.getElementById('prog-week-num');
   const bar = document.getElementById('prog-week-bar');
   if (el) el.textContent = weekNum;
@@ -3492,7 +3505,12 @@ function renderExercises(w) {
     const lastEx = getExerciseHistory(ex.id, 1, currentGym)[0] || null;
     const lastDone = lastEx ? lastEx.sets.filter(s => s.done) : [];
     const effectiveSets = deloadMode ? Math.max(1, ex.sets - 1) : ex.sets;
-    const lastMaxW = lastDone.reduce((m, st) => Math.max(m, parseFloat(st.weight) || 0), 0);
+    let lastMaxW = lastDone.reduce((m, st) => Math.max(m, parseFloat(st.weight) || 0), 0);
+    // Passage bloc lourd (6-8) → bloc volume (10-12) : −10 % sur les composés, arrondi au cran inférieur
+    if (lastMaxW > 0 && ex.fromHeavy && lastEx && lastEx._ts && lastEx._ts < VOLUME_START.getTime()) {
+      const step = /haltère|dumbbell/i.test(ex.name) || /_db$/.test(ex.id) ? 2 : 2.5;
+      lastMaxW = Math.max(step, Math.floor((lastMaxW * 0.9) / step) * step);
+    }
     for (let i = 0; i < effectiveSets; i++) {
       sessionData[ex.id].sets.push({
         reps: ex.reps,
@@ -3832,7 +3850,7 @@ function getExerciseHistory(exId, n = 3, gym = null) {
     }
     const ex = entry.exercises && entry.exercises.find(e => e.id === exId);
     if (ex && ex.sets && ex.sets.some(s => s.done)) {
-      out.push(ex);
+      out.push(Object.assign({}, ex, { _ts: entry.timestamp || 0 }));
       if (out.length >= n) break;
     }
   }
@@ -4880,8 +4898,53 @@ function drawChart(id, history) {
 
 // ===== PHASE DETAIL =====
 const PHASE_DETAILS = {
+  phase5: {
+    title: 'Phase 5 — Bloc Volume 💪',
+    subtitle: 'Dès le 30/11/2026 · 6 semaines + deload · Prise de masse · 3 séances : Upper A, Lower, Upper B (+ Hyrox)',
+    color: '#0a84ff',
+    sections: [
+      { title: 'Objectif', content: 'Prendre du muscle. Après 8 semaines lourdes, on passe au volume : plus de séries difficiles par muscle, des reps plus hautes, des repos plus courts. Le moteur de l’hypertrophie, c’est le nombre de séries proches de l’échec par muscle et par semaine (10-20).' },
+      { title: 'Principe', content: 'Composés en 4×10-12 (premiers mouvements) puis 3×10-12, RPE 8. Isolations en 12-15, RPE 9, dernière série à l’échec. Repos : 2 min 30 sur les premiers composés, 2 min sur les autres, 60-75 s sur les isolations. Même poids sur toutes les séries.' },
+      { title: 'Semaine 1 — Calibrage', content: 'Tout à RPE 7 : tu cherches tes charges pour 10-12 reps. L’appli pré-remplit les composés à −10 % de tes charges du bloc lourd : ajuste dès la 1re série. Nouvelle salle Grabels : historique séparé, calibrage complet la première fois.' },
+      { title: 'Ce que dit la recherche', content: 'Toutes les plages de 6 à 30 reps font grossir autant si les séries sont proches de l’échec (Schoenfeld 2017, 2021). Le volume est la variable n°1 : plus de séries = plus de muscle jusqu’à ~20 séries/muscle/semaine (Pelland 2024). Triceps bras au-dessus de la tête = ×1,4 (Maeo 2023). Leg curl assis > allongé (Maeo 2021).' },
+      { title: 'Upper A — Poitrine + Dos', rows: [
+        ['Développé Incliné Smith', '4×10-12', '2 min 30'],
+        ['Tirage Vertical', '4×10-12', '2 min'],
+        ['Développé Couché Machine', '3×10-12', '2 min'],
+        ['Tirage Horizontal', '3×10-12', '2 min'],
+        ['Élévations Latérales Poulie', '4×12-15', 'RPE 9'],
+        ['Face Pull', '3×12-15', 'RPE 9'],
+        ['Triset · Curl Marteau Poulie + Triceps Haute + Extension Nuque', '3×10-12', ''],
+      ]},
+      { title: 'Upper B — Épaules + Dos + Bras', rows: [
+        ['Dumbbell OHP', '4×10-12', '2 min 30'],
+        ['Chest Supported Row', '4×10-12', '2 min'],
+        ['Développé Incliné Haltères', '3×10-12', '2 min'],
+        ['Tirage Vertical Prise Neutre', '3×10-12', '2 min'],
+        ['Élévations Latérales Machine', '4×12-15', 'RPE 9'],
+        ['Oiseau / Reverse Pec Dec', '4×12-15', 'RPE 9'],
+        ['Shrugs Haltères', '3×10-12', 'RPE 9'],
+        ['Triset · Curl Poulie + Triceps Haute + Extension Nuque', '3×10-12', ''],
+      ]},
+      { title: 'Lower — Jambes', rows: [
+        ['Romanian Deadlift', '4×10-12', '2 min 30'],
+        ['Squat Smith', '4×10-12', '2 min 30'],
+        ['Leg Press', '3×10-12', ''],
+        ['Leg Curl Assis', '4×10-12', 'assis > allongé'],
+        ['Leg Extension', '3×12-15', ''],
+        ['Mollets', '4×15', ''],
+      ]},
+      { title: 'Volume hebdomadaire (direct + 0,5 × indirect)', rows: [
+        ['Dos', '14 séries', ''], ['Pec total', '≈ 11 séries', ''],
+        ['Deltoïde latéral', '≈ 10 séries', 'priorité'], ['Deltoïde postérieur', '≈ 10 séries', 'priorité'],
+        ['Biceps / Triceps', '≈ 13 / 17', ''], ['Trapèzes', '≈ 6 séries', ''],
+        ['Quadriceps / Ischios', '10 / 8', ''],
+      ]},
+      { title: 'Règles du bloc', content: 'Haut de la fourchette (12 reps, ou 15 sur les isolations) sur toutes les séries, 2 séances de suite au RPE cible → +2,5 kg haut du corps, +5 kg RDL / squat, isolations +1 cran. Le Lower ne saute jamais : si 2 séances seulement dans la semaine, Lower + 1 Upper. Pas d’Hyrox la veille ni le lendemain du Lower. Si tu manques de temps : coupe un set des bras, jamais les épaules. Semaine 7 = deload.' },
+    ]
+  },
   phase4: {
-    title: 'Phase 4 \u2014 Bloc Lourd \ud83d\udd25',
+    title: 'Phase 4 \u2014 Bloc Lourd \u00b7 Termin\u00e9e \u2713',
     subtitle: 'D\u00e8s le 28/09/2026 \u00b7 8 semaines \u00b7 Force + hypertrophie \u00b7 3 s\u00e9ances : Upper A, Lower, Upper B',
     color: '#0a84ff',
     sections: [
@@ -6207,7 +6270,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v31';
+const APP_VERSION = 'v32';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
