@@ -1576,9 +1576,9 @@
   .gym-pill {
     flex: 1;
     text-align: center;
-    padding: 8px 10px;
+    padding: 8px 4px;
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
     background: rgba(255,255,255,0.05);
@@ -1776,7 +1776,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 4 · Bloc Lourd</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Force-Hypertrophie · 6-8 reps <span style="opacity:0.5;">· v29</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Force-Hypertrophie · 6-8 reps <span style="opacity:0.5;">· v30</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -2188,6 +2188,7 @@
     <div class="gym-pills">
       <div class="gym-pill" id="gym-pill-celleneuve" onclick="setGym('celleneuve')">Celleneuve</div>
       <div class="gym-pill" id="gym-pill-odysseum" onclick="setGym('odysseum')">Odysseum</div>
+      <div class="gym-pill" id="gym-pill-grabels" onclick="setGym('grabels')">Grabels</div>
     </div>
   </div>
   <div id="deload-banner" style="display:none;align-items:center;gap:8px;margin:0 16px 12px;padding:9px 14px;background:rgba(255,159,10,0.14);border:1px solid rgba(255,159,10,0.35);border-radius:12px;">
@@ -2782,7 +2783,7 @@ function setGym(g) {
   if (currentWorkout) renderExercises(WORKOUTS[currentWorkout]);
 }
 function updateGymPills() {
-  ['celleneuve','odysseum'].forEach(g => {
+  ['celleneuve','odysseum','grabels'].forEach(g => {
     const el = document.getElementById('gym-pill-' + g);
     if (el) el.classList.toggle('active', g === currentGym);
   });
@@ -4110,7 +4111,7 @@ function finishWorkout() {
 
   const doneSets = Object.values(sessionData).reduce((acc, ex) => acc + ex.sets.filter(s => s.done).length, 0);
 
-  const gymLabel = currentGym === 'odysseum' ? 'Odysseum' : 'Celleneuve';
+  const gymLabel = ({ odysseum: 'Odysseum', grabels: 'Grabels' })[currentGym] || 'Celleneuve';
   let summary = `📋 LOG SÉANCE — ${w.tag} (${w.name})\n📅 ${dateStr} · 📍 ${gymLabel}${durationLabel ? ' · ⏱ ' + durationLabel : ''}\n\n`;
   w.exercises.forEach(ex => {
     const data = sessionData[ex.id];
@@ -6205,7 +6206,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v29';
+const APP_VERSION = 'v30';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
