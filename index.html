@@ -1776,7 +1776,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 4 · Bloc Lourd</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Force-Hypertrophie · 6-8 reps <span style="opacity:0.5;">· v28</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Force-Hypertrophie · 6-8 reps <span style="opacity:0.5;">· v29</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -2179,6 +2179,7 @@
     <div class="workout-title-block">
       <div class="workout-tag" id="wk-tag">Upper A</div>
       <div class="workout-name" id="wk-name">Poitrine + Dos</div>
+      <div id="wk-duration" style="display:none;margin-top:3px;font-size:12px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;">⏱ 0:00</div>
     </div>
     <button class="done-btn" onclick="finishWorkout()">Fin ✓</button>
   </div>
@@ -3469,6 +3470,7 @@ function getWeekKey(date) {
 function startWorkout(key) {
   currentWorkout = key;
   sessionData = {};
+  clearInterval(sessionDurInterval); sessionDurInterval = null; sessionStartTs = null;
   const w = WORKOUTS[key];
   document.getElementById('wk-tag').textContent = w.tag;
   document.getElementById('wk-name').textContent = w.name;
@@ -3500,6 +3502,10 @@ function renderExercises(w) {
 
   // Restaure la séance en cours si elle correspond (séries validées + RPE)
   const saved = loadProgress();
+  if (saved && saved.workoutKey === currentWorkout && saved.startTs && !sessionStartTs) {
+    sessionStartTs = saved.startTs;
+    startSessionClock();
+  }
   if (saved && saved.workoutKey === currentWorkout && saved.sessionData) {
     Object.keys(saved.sessionData).forEach(exId => {
       if (!sessionData[exId]) return;
@@ -3722,6 +3728,37 @@ function parseWeight(w) {
 }
 
 // ---- Sauvegarde auto de la séance en cours ----
+// ===== Durée de séance : démarre à la 1re série validée, s'arrête sur « Fin » =====
+let sessionStartTs = null;
+let sessionDurInterval = null;
+function fmtDuration(ms) {
+  const totalMin = Math.floor(ms / 60000);
+  const h = Math.floor(totalMin / 60), m = totalMin % 60;
+  return h > 0 ? `${h}h${String(m).padStart(2, '0')}` : `${m} min`;
+}
+function fmtClock(ms) {
+  const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}` : `${m}:${String(sec).padStart(2, '0')}`;
+}
+function updateSessionDuration() {
+  const el = document.getElementById('wk-duration');
+  if (!el) return;
+  if (!sessionStartTs) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  el.textContent = '⏱ ' + fmtClock(Date.now() - sessionStartTs);
+}
+function startSessionClock() {
+  if (!sessionStartTs) sessionStartTs = Date.now();
+  if (!sessionDurInterval) sessionDurInterval = setInterval(updateSessionDuration, 1000);
+  updateSessionDuration();
+}
+function stopSessionClock() {
+  clearInterval(sessionDurInterval);
+  sessionDurInterval = null;
+  sessionStartTs = null;
+  updateSessionDuration();
+}
+
 function saveProgress() {
   if (!currentWorkout) return;
   try {
@@ -3729,6 +3766,7 @@ function saveProgress() {
       workoutKey: currentWorkout,
       gym: currentGym,
       sessionData: sessionData,
+      startTs: sessionStartTs,
       ts: Date.now()
     }));
   } catch (e) {}
@@ -3991,6 +4029,7 @@ function toggleSet(ei, si, exId) {
   if (rInp) rInp.classList.toggle('done-input', isChecked);
 
   if (isChecked) {
+    if (!sessionStartTs) startSessionClock();
     const rest = sessionData[exId]?.restTimer;
     if (rest && rest > 0) startTimer(rest);
   }
@@ -4041,6 +4080,10 @@ function finishWorkout() {
   if (doneCheck === 0 && !confirm('Aucune série validée. Enregistrer quand même ?')) return;
   window._finishing = true;
   stopTimer();
+  const durationMs = sessionStartTs ? Date.now() - sessionStartTs : null;
+  const durationMin = durationMs != null ? Math.round(durationMs / 60000) : null;
+  const durationLabel = durationMs != null ? fmtDuration(durationMs) : null;
+  stopSessionClock();
   const w = WORKOUTS[currentWorkout];
   const log = loadLog();
   const dateStr = new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric' });
@@ -4053,6 +4096,7 @@ function finishWorkout() {
     date: dateStr,
     gym: currentGym,
     timestamp: Date.now(),
+    duration: durationMin,
     exercises: w.exercises.map(ex => ({
       id: ex.id,
       name: ex.name,
@@ -4067,7 +4111,7 @@ function finishWorkout() {
   const doneSets = Object.values(sessionData).reduce((acc, ex) => acc + ex.sets.filter(s => s.done).length, 0);
 
   const gymLabel = currentGym === 'odysseum' ? 'Odysseum' : 'Celleneuve';
-  let summary = `📋 LOG SÉANCE — ${w.tag} (${w.name})\n📅 ${dateStr} · 📍 ${gymLabel}\n\n`;
+  let summary = `📋 LOG SÉANCE — ${w.tag} (${w.name})\n📅 ${dateStr} · 📍 ${gymLabel}${durationLabel ? ' · ⏱ ' + durationLabel : ''}\n\n`;
   w.exercises.forEach(ex => {
     const data = sessionData[ex.id];
     if (!data) return;
@@ -4121,7 +4165,7 @@ function finishWorkout() {
     el.style.borderColor = 'rgba(255,255,255,0.08)';
   });
 
-  document.getElementById('complete-sub').textContent = `${doneSets} séries complétées · ${w.name}`;
+  document.getElementById('complete-sub').textContent = `${doneSets} séries complétées · ${w.name}${durationLabel ? ' · ⏱ ' + durationLabel : ''}`;
   document.getElementById('session-log-text').textContent = summary;
   document.getElementById('complete-overlay').classList.add('visible');
 }
@@ -6161,7 +6205,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v28';
+const APP_VERSION = 'v29';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
