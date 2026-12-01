@@ -1776,7 +1776,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v35</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v36</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -3793,8 +3793,25 @@ function saveProgress() {
     }));
   } catch (e) {}
 }
+// Une séance en cours est périmée si : > 8 h sans activité, ou d'un autre jour (et > 2 h),
+// ou déjà enregistrée dans le log (séance terminée).
+function isProgressStale(p) {
+  if (!p) return true;
+  const ts = p.ts || 0, now = Date.now();
+  if (now - ts > 8 * 3600 * 1000) return true;
+  if (new Date(ts).toDateString() !== new Date(now).toDateString() && now - ts > 2 * 3600 * 1000) return true;
+  const start = p.startTs || ts;
+  try {
+    const log = JSON.parse(localStorage.getItem('hugo_log') || '[]');
+    if (log.some(e => e && !e.seeded && e.id === p.workoutKey && (e.timestamp || 0) >= start)) return true;
+  } catch (e) {}
+  return false;
+}
 function loadProgress() {
-  try { return JSON.parse(localStorage.getItem('hugo_inprogress') || 'null'); } catch (e) { return null; }
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem('hugo_inprogress') || 'null'); } catch (e) { return null; }
+  if (p && isProgressStale(p)) { clearProgress(); return null; }
+  return p;
 }
 function clearProgress() {
   try { localStorage.removeItem('hugo_inprogress'); } catch (e) {}
@@ -5654,7 +5671,6 @@ updateDeloadUI();
   if (!p || !p.workoutKey || !WORKOUTS[p.workoutKey]) return;
   const doneCount = Object.values(p.sessionData || {}).reduce((a, ex) => a + (ex.sets || []).filter(s => s.done).length, 0);
   if (doneCount === 0) { clearProgress(); return; }
-  if (Date.now() - (p.ts || 0) > 8 * 3600 * 1000) return; // trop vieux, on laisse au tap manuel
   if (p.gym) currentGym = p.gym;
   startWorkout(p.workoutKey);
 })();
@@ -6272,7 +6288,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v35';
+const APP_VERSION = 'v36';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
