@@ -1776,7 +1776,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v37</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v38</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -2713,7 +2713,8 @@ const WORKOUTS = {
       { id: 'rowV_n', name: 'Tirage Vertical Prise Neutre', sets: 3, reps: 12, weight: '55 kg', rpe: '8', note: '10-12 reps · Poignée neutre · Étirement complet en haut', restTimer: 120, swapWith: 'pulldown_uni' },
       { id: 'pulldown_uni', name: 'Tirage Vertical Unilatéral', sets: 3, reps: 12, weight: '22.5 kg', rpe: '8', note: '10-12 reps par bras', hidden: true, restTimer: 120, swapWith: 'rowV_n' },
       { id: 'lat_b_mach', name: 'Élévations Latérales Machine', sets: 4, reps: 15, weight: '30 kg', rpe: '9', note: '12-15 reps · Dos calé · Dernière série jusqu\'à l\'échec', restTimer: 60, swapWith: 'lat_b' },
-      { id: 'lat_b', name: 'Élévations Latérales', sets: 4, reps: 15, weight: '8 kg', rpe: '9', note: '12-15 reps · Haltères · Assis · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_b_mach' },
+      { id: 'lat_b', name: 'Élévations Latérales', sets: 4, reps: 15, weight: '8 kg', rpe: '9', note: '12-15 reps · Haltères · Assis · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_cable' },
+      { id: 'lat_cable', name: 'Élévations Latérales Poulie', sets: 4, reps: 15, weight: '5 kg', rpe: '9', note: 'Unilatéral · 12-15 reps par bras · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_b_mach' },
       { id: 'oiseau_b', name: 'Oiseau / Reverse Pec Dec', sets: 4, reps: 15, weight: '27.5 kg', rpe: '9', note: '12-15 reps · Arrière d\'épaule · Bras presque tendus · Pas d\'élan', restTimer: 60, swapWith: 'oiseau_b_cable' },
       { id: 'oiseau_b_cable', name: 'Oiseau Poulie Croisée', sets: 4, reps: 15, weight: '5 kg', rpe: '9', note: '⚙️ Calibration · 12-15 reps · Câbles croisés', hidden: true, restTimer: 60, swapWith: 'oiseau_b' },
       { id: 'shrugs_b', name: 'Shrugs Haltères', sets: 3, reps: 12, weight: '26 kg', rpe: '9', note: '10-12 reps · Pause 1s en haut · Étirement complet en bas', restTimer: 60, swapWith: 'shrugs_b_mach' },
@@ -6289,7 +6290,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v37';
+const APP_VERSION = 'v38';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
