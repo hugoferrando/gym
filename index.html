@@ -1776,7 +1776,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v40</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v41</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -2687,7 +2687,8 @@ const WORKOUTS = {
       { id: 'bench_db', name: 'Développé Couché Haltères', sets: 3, reps: 12, weight: '22 kg', rpe: '8', note: '⚙️ Calibration · 10-12 reps · Banc plat · Poids par haltère · Descends jusqu\'à l\'étirement du pec', hidden: true, restTimer: 120, swapWith: 'bench_smith' },
       { id: 'bench_smith', name: 'Développé Couché Smith', sets: 3, reps: 12, weight: '22.5 kg/côté', rpe: '8', note: '⚙️ Calibration · 10-12 reps · Banc plat · Poids par côté · Barre au bas des pecs', hidden: true, restTimer: 120, swapWith: 'bench_barre' },
       { id: 'bench_barre', name: 'Développé Couché Barre', sets: 3, reps: 12, weight: '20 kg/côté', rpe: '8', note: '⚙️ Calibration · 10-12 reps · Poids par côté (barre de 20 kg en plus) · Omoplates serrées · Barre au bas des pecs', hidden: true, restTimer: 120, swapWith: 'bench_b' },
-      { id: 'rowH', name: 'Tirage Horizontal', sets: 3, reps: 12, weight: '55 kg', rpe: '8', note: '10-12 reps · Omoplates serrées · Pause 1s contre le ventre', restTimer: 120 },
+      { id: 'rowH', name: 'Tirage Horizontal', sets: 3, reps: 12, weight: '55 kg', rpe: '8', note: '10-12 reps · Omoplates serrées · Pause 1s contre le ventre', restTimer: 120, swapWith: 'row_lf' },
+      { id: 'row_lf', name: 'Seated Row Machine (Life Fitness)', sets: 3, reps: 12, weight: '50 kg', rpe: '8', note: '⚙️ Calibration · 10-12 reps · Poitrine contre le pad · Omoplates serrées · Pause 1s en fin de mouvement', hidden: true, restTimer: 120, swapWith: 'rowH' },
       { id: 'lat_cable', name: 'Élévations Latérales Poulie', sets: 4, reps: 15, weight: '5 kg', rpe: '9', note: 'Unilatéral · 12-15 reps par bras · Dernière série jusqu\'à l\'échec', restTimer: 60, swapWith: 'lat_mach' },
       { id: 'lat_mach', name: 'Élévations Latérales Machine', sets: 4, reps: 15, weight: '30 kg', rpe: '9', note: '12-15 reps · Dos calé · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat' },
       { id: 'lat', name: 'Élévations Latérales', sets: 4, reps: 15, weight: '8 kg', rpe: '9', note: '12-15 reps · Haltères · Assis · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_lf' },
@@ -2709,7 +2710,8 @@ const WORKOUTS = {
       { id: 'ohp_lf', name: 'Shoulder Press Machine (Life Fitness)', sets: 4, reps: 10, weight: '40 kg', rpe: '8', note: '⚙️ Calibration · 10-12 reps · Poignées à hauteur d\'épaules · Dos collé au dossier', hidden: true, restTimer: 150, swapWith: 'ohp' },
       { id: 'csr', name: 'Chest Supported Row', sets: 4, reps: 10, weight: '45 kg/côté', rpe: '8', note: '10-12 reps · Poitrine calée · Épaisseur du dos', restTimer: 120, swapWith: 'row_db', fromHeavy: true },
       { id: 'row_db', name: 'Rowing Haltère Unilatéral', sets: 4, reps: 10, weight: '28 kg', rpe: '8', note: '10-12 reps · Genou sur le banc · Reps par bras', hidden: true, restTimer: 120, swapWith: 'iso_row', fromHeavy: true },
-      { id: 'iso_row', name: 'Hammer Strength Iso-Lateral Row', sets: 4, reps: 10, weight: '27.5 kg/côté', rpe: '8', note: '10-12 reps · Poitrine contre le pad · Coudes le long du corps', hidden: true, restTimer: 120, swapWith: 'csr', fromHeavy: true },
+      { id: 'iso_row', name: 'Hammer Strength Iso-Lateral Row', sets: 4, reps: 10, weight: '27.5 kg/côté', rpe: '8', note: '10-12 reps · Poitrine contre le pad · Coudes le long du corps', hidden: true, restTimer: 120, swapWith: 'row_lf', fromHeavy: true },
+      { id: 'row_lf', name: 'Seated Row Machine (Life Fitness)', sets: 4, reps: 10, weight: '50 kg', rpe: '8', note: '⚙️ Calibration · 10-12 reps · Poitrine contre le pad · Coudes le long du corps · Épaisseur du dos', hidden: true, restTimer: 120, swapWith: 'csr' },
       { id: 'bon_incline_db', name: 'Développé Incliné Haltères', sets: 3, reps: 12, weight: '20 kg', rpe: '8', note: '10-12 reps · Banc à 30° · Poids par haltère · 2e séance haut de pec', restTimer: 120, swapWith: 'bon_incline_mach' },
       { id: 'bon_incline_mach', name: 'Développé Incliné Machine', sets: 3, reps: 12, weight: '27.5 kg', rpe: '8', note: '10-12 reps · Haut de pec', hidden: true, restTimer: 120, swapWith: 'incline_smith_b' },
       { id: 'incline_smith_b', name: 'Développé Incliné Smith', sets: 3, reps: 12, weight: '20 kg/côté', rpe: '8', note: '10-12 reps · Banc à 30° · Poids par côté', hidden: true, restTimer: 120, swapWith: 'bon_incline_db' },
@@ -6294,7 +6296,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v40';
+const APP_VERSION = 'v41';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
