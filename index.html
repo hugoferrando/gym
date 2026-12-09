@@ -1776,7 +1776,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v39</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v40</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -2690,7 +2690,8 @@ const WORKOUTS = {
       { id: 'rowH', name: 'Tirage Horizontal', sets: 3, reps: 12, weight: '55 kg', rpe: '8', note: '10-12 reps · Omoplates serrées · Pause 1s contre le ventre', restTimer: 120 },
       { id: 'lat_cable', name: 'Élévations Latérales Poulie', sets: 4, reps: 15, weight: '5 kg', rpe: '9', note: 'Unilatéral · 12-15 reps par bras · Dernière série jusqu\'à l\'échec', restTimer: 60, swapWith: 'lat_mach' },
       { id: 'lat_mach', name: 'Élévations Latérales Machine', sets: 4, reps: 15, weight: '30 kg', rpe: '9', note: '12-15 reps · Dos calé · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat' },
-      { id: 'lat', name: 'Élévations Latérales', sets: 4, reps: 15, weight: '8 kg', rpe: '9', note: '12-15 reps · Haltères · Assis · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_cable' },
+      { id: 'lat', name: 'Élévations Latérales', sets: 4, reps: 15, weight: '8 kg', rpe: '9', note: '12-15 reps · Haltères · Assis · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_lf' },
+      { id: 'lat_lf', name: 'Lateral Raise Machine (Life Fitness)', sets: 4, reps: 15, weight: '20 kg', rpe: '9', note: '⚙️ Calibration · 12-15 reps · Coudes contre les pads · Monte jusqu\'à l\'horizontale · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_cable' },
       { id: 'face_pull', name: 'Face Pull', sets: 3, reps: 15, weight: '40 kg', rpe: '9', note: '12-15 reps · Poulie haute · Coudes hauts · Tu dois sentir l\'arrière d\'épaule, pas les bras', restTimer: 60 },
       { id: 'curl_a_cable', name: 'Curl Marteau Poulie', sets: 3, reps: 12, weight: '17.5 kg', rpe: '9', note: '10-12 reps · Corde à la poulie basse · Prise neutre · Bras tendu en bas', supersetWith: 'tri_high', restTimer: 0, swapWith: 'curl' },
       { id: 'curl', name: 'Curl Marteau', sets: 3, reps: 12, weight: '12 kg', rpe: '9', note: '10-12 reps · Haltères · Prise neutre', hidden: true, supersetWith: 'tri_high', restTimer: 0, swapWith: 'curl_a_cable' },
@@ -2704,7 +2705,8 @@ const WORKOUTS = {
     name: 'Épaules + Dos + Bras',
     exercises: [
       { id: 'ohp', name: 'Dumbbell OHP', sets: 4, reps: 10, weight: '18 kg', rpe: '8', note: '10-12 reps · 1-2 séries d\'échauffement avant', restTimer: 150, swapWith: 'ohp_mach', fromHeavy: true },
-      { id: 'ohp_mach', name: 'Développé Épaules Machine', sets: 4, reps: 10, weight: '45 kg', rpe: '8', note: '10-12 reps · Dossier vertical', hidden: true, restTimer: 150, swapWith: 'ohp', fromHeavy: true },
+      { id: 'ohp_mach', name: 'Développé Épaules Machine', sets: 4, reps: 10, weight: '45 kg', rpe: '8', note: '10-12 reps · Dossier vertical', hidden: true, restTimer: 150, swapWith: 'ohp_lf', fromHeavy: true },
+      { id: 'ohp_lf', name: 'Shoulder Press Machine (Life Fitness)', sets: 4, reps: 10, weight: '40 kg', rpe: '8', note: '⚙️ Calibration · 10-12 reps · Poignées à hauteur d\'épaules · Dos collé au dossier', hidden: true, restTimer: 150, swapWith: 'ohp' },
       { id: 'csr', name: 'Chest Supported Row', sets: 4, reps: 10, weight: '45 kg/côté', rpe: '8', note: '10-12 reps · Poitrine calée · Épaisseur du dos', restTimer: 120, swapWith: 'row_db', fromHeavy: true },
       { id: 'row_db', name: 'Rowing Haltère Unilatéral', sets: 4, reps: 10, weight: '28 kg', rpe: '8', note: '10-12 reps · Genou sur le banc · Reps par bras', hidden: true, restTimer: 120, swapWith: 'iso_row', fromHeavy: true },
       { id: 'iso_row', name: 'Hammer Strength Iso-Lateral Row', sets: 4, reps: 10, weight: '27.5 kg/côté', rpe: '8', note: '10-12 reps · Poitrine contre le pad · Coudes le long du corps', hidden: true, restTimer: 120, swapWith: 'csr', fromHeavy: true },
@@ -2715,7 +2717,8 @@ const WORKOUTS = {
       { id: 'pulldown_uni', name: 'Tirage Vertical Unilatéral', sets: 3, reps: 12, weight: '22.5 kg', rpe: '8', note: '10-12 reps par bras', hidden: true, restTimer: 120, swapWith: 'rowV_n' },
       { id: 'lat_b_mach', name: 'Élévations Latérales Machine', sets: 4, reps: 15, weight: '30 kg', rpe: '9', note: '12-15 reps · Dos calé · Dernière série jusqu\'à l\'échec', restTimer: 60, swapWith: 'lat_b' },
       { id: 'lat_b', name: 'Élévations Latérales', sets: 4, reps: 15, weight: '8 kg', rpe: '9', note: '12-15 reps · Haltères · Assis · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_cable' },
-      { id: 'lat_cable', name: 'Élévations Latérales Poulie', sets: 4, reps: 15, weight: '5 kg', rpe: '9', note: 'Unilatéral · 12-15 reps par bras · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_b_mach' },
+      { id: 'lat_cable', name: 'Élévations Latérales Poulie', sets: 4, reps: 15, weight: '5 kg', rpe: '9', note: 'Unilatéral · 12-15 reps par bras · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_lf' },
+      { id: 'lat_lf', name: 'Lateral Raise Machine (Life Fitness)', sets: 4, reps: 15, weight: '20 kg', rpe: '9', note: '⚙️ Calibration · 12-15 reps · Coudes contre les pads · Monte jusqu\'à l\'horizontale · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_b_mach' },
       { id: 'oiseau_b', name: 'Oiseau / Reverse Pec Dec', sets: 4, reps: 15, weight: '27.5 kg', rpe: '9', note: '12-15 reps · Arrière d\'épaule · Bras presque tendus · Pas d\'élan', restTimer: 60, swapWith: 'oiseau_b_cable' },
       { id: 'oiseau_b_cable', name: 'Oiseau Poulie Croisée', sets: 4, reps: 15, weight: '5 kg', rpe: '9', note: '⚙️ Calibration · 12-15 reps · Câbles croisés', hidden: true, restTimer: 60, swapWith: 'oiseau_b' },
       { id: 'shrugs_b', name: 'Shrugs Haltères', sets: 3, reps: 12, weight: '26 kg', rpe: '9', note: '10-12 reps · Pause 1s en haut · Étirement complet en bas', restTimer: 60, swapWith: 'shrugs_b_mach' },
@@ -6291,7 +6294,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v39';
+const APP_VERSION = 'v40';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
