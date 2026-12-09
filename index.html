@@ -1776,7 +1776,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v42</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v43</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -2695,6 +2695,8 @@ const WORKOUTS = {
       { id: 'lat', name: 'Élévations Latérales', sets: 4, reps: 15, weight: '8 kg', rpe: '9', note: '12-15 reps · Haltères · Assis · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_lf' },
       { id: 'lat_lf', name: 'Lateral Raise Machine (Life Fitness)', sets: 4, reps: 15, weight: '20 kg', rpe: '9', note: '⚙️ Calibration · 12-15 reps · Coudes contre les pads · Monte jusqu\'à l\'horizontale · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'lat_cable' },
       { id: 'face_pull', name: 'Face Pull', sets: 3, reps: 15, weight: '40 kg', rpe: '9', note: '12-15 reps · Poulie haute · Coudes hauts · Tu dois sentir l\'arrière d\'épaule, pas les bras', restTimer: 60 },
+      { id: 'pec', name: 'Papillon', sets: 3, reps: 15, weight: '45 kg', rpe: '9', note: '12-15 reps · Bras légèrement fléchis · Va chercher l\'étirement en arrière · Dernière série jusqu\'à l\'échec', restTimer: 60, swapWith: 'fly_cable' },
+      { id: 'fly_cable', name: 'Écarté Poulie', sets: 3, reps: 15, weight: '10 kg', rpe: '9', note: '⚙️ Calibration · 12-15 reps · Poulies à hauteur d\'épaules · Grand étirement en arrière · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'pec' },
       { id: 'curl_a_cable', name: 'Curl Marteau Poulie', sets: 3, reps: 12, weight: '17.5 kg', rpe: '9', note: '10-12 reps · Corde à la poulie basse · Prise neutre · Bras tendu en bas', supersetWith: 'tri_high', restTimer: 0, swapWith: 'curl' },
       { id: 'curl', name: 'Curl Marteau', sets: 3, reps: 12, weight: '12 kg', rpe: '9', note: '10-12 reps · Haltères · Prise neutre', hidden: true, supersetWith: 'tri_high', restTimer: 0, swapWith: 'curl_a_cable' },
       { id: 'tri_high', name: 'Triceps Poulie Haute', sets: 3, reps: 12, weight: '32.5 kg', rpe: '9', note: '10-12 reps · Barre · Coudes collés au corps', supersetWith: 'tri_oh', restTimer: 0 },
@@ -4942,6 +4944,7 @@ const PHASE_DETAILS = {
         ['Tirage Horizontal', '3×10-12', '2 min'],
         ['Élévations Latérales Poulie', '4×12-15', 'RPE 9'],
         ['Face Pull', '3×12-15', 'RPE 9'],
+        ['Papillon', '3×12-15', 'RPE 9'],
         ['Triset · Curl Marteau Poulie + Triceps Haute + Extension Nuque', '3×10-12', ''],
       ]},
       { title: 'Upper B — Épaules + Dos + Bras', rows: [
@@ -4963,7 +4966,7 @@ const PHASE_DETAILS = {
         ['Mollets', '4×15', ''],
       ]},
       { title: 'Volume hebdomadaire (direct + 0,5 × indirect)', rows: [
-        ['Dos', '14 séries', ''], ['Pec total', '≈ 11 séries', ''],
+        ['Dos', '14 séries', ''], ['Pec total', '≈ 14 séries', ''],
         ['Deltoïde latéral', '≈ 10 séries', 'priorité'], ['Deltoïde postérieur', '≈ 10 séries', 'priorité'],
         ['Biceps / Triceps', '≈ 13 / 17', ''], ['Trapèzes', '≈ 6 séries', ''],
         ['Quadriceps / Ischios', '10 / 8', ''],
@@ -6297,7 +6300,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v42';
+const APP_VERSION = 'v43';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
