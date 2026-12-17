@@ -1776,7 +1776,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v43</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v44</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -2740,7 +2740,8 @@ const WORKOUTS = {
     exercises: [
       { id: 'rdl', name: 'Romanian Deadlift', sets: 4, reps: 10, weight: '25 kg/côté', rpe: '8', note: '⚠️ Toujours en premier · 10-12 reps · Dos plat · Descente lente', restTimer: 150, swapWith: 'rdl_db', fromHeavy: true },
       { id: 'rdl_db', name: 'RDL Haltères', sets: 4, reps: 10, weight: '22 kg', rpe: '8', note: 'Si la barre est prise · Poids par haltère', hidden: true, restTimer: 150, swapWith: 'rdl', fromHeavy: true },
-      { id: 'squat', name: 'Squat Smith', sets: 4, reps: 10, weight: '50 kg', rpe: '8', note: '10-12 reps · 1-2 séries d\'échauffement avant · Descends sous la parallèle', restTimer: 150, fromHeavy: true },
+      { id: 'squat', name: 'Squat Smith', sets: 4, reps: 10, weight: '50 kg', rpe: '8', note: '10-12 reps · 1-2 séries d\'échauffement avant · Descends sous la parallèle', restTimer: 150, fromHeavy: true, swapWith: 'vsquat' },
+      { id: 'vsquat', name: 'V-Squat Hammer Strength', sets: 4, reps: 10, weight: '20 kg/côté', rpe: '8', note: '⚙️ Calibration · 10-12 reps · Poids par côté · Pieds au milieu de la plateforme · Descends le plus bas possible sans décoller le bassin', hidden: true, restTimer: 150, swapWith: 'squat' },
       { id: 'press', name: 'Leg Press', sets: 3, reps: 12, weight: '90 kg', rpe: '8', note: '10-12 reps · Amplitude complète', restTimer: 120 },
       { id: 'curl_l', name: 'Leg Curl Assis', sets: 4, reps: 12, weight: '17.5 kg', rpe: '9', note: '10-12 reps · Assis plutôt qu\'allongé : plus de croissance des ischios', restTimer: 90, swapWith: 'curl_l_lying' },
       { id: 'curl_l_lying', name: 'Leg Curl Allongé', sets: 4, reps: 12, weight: '30 kg', rpe: '9', note: 'Si la machine assise est prise', hidden: true, restTimer: 90, swapWith: 'curl_l' },
@@ -6300,7 +6301,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v43';
+const APP_VERSION = 'v44';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
