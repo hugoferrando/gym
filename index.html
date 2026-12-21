@@ -1776,7 +1776,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v50</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v51</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -2707,7 +2707,8 @@ const WORKOUTS = {
       { id: 'pec', name: 'Papillon', sets: 2, reps: 15, weight: '45 kg', rpe: '9', note: '12-15 reps · Bras légèrement fléchis · Va chercher l\'étirement en arrière · Dernière série jusqu\'à l\'échec', restTimer: 60, swapWith: 'fly_cable' },
       { id: 'fly_cable', name: 'Écarté Poulie', sets: 2, reps: 15, weight: '10 kg', rpe: '9', note: '⚙️ Calibration · 12-15 reps · Poulies à hauteur d\'épaules · Grand étirement en arrière · Dernière série jusqu\'à l\'échec', hidden: true, restTimer: 60, swapWith: 'pec' },
       { id: 'curl_a_cable', name: 'Curl Marteau Poulie', sets: 2, reps: 12, weight: '17.5 kg', rpe: '9', note: '🏁 Finisher optionnel · 10-12 reps · Corde à la poulie basse · Prise neutre · Bras tendu en bas', supersetWith: 'next', restTimer: 0, swapWith: 'curl' },
-      { id: 'curl', name: 'Curl Marteau', sets: 2, reps: 12, weight: '12 kg', rpe: '9', note: '🏁 Finisher optionnel · 10-12 reps · Haltères · Prise neutre', hidden: true, supersetWith: 'next', restTimer: 0, swapWith: 'curl_a_cable' },
+      { id: 'curl', name: 'Curl Marteau', sets: 2, reps: 12, weight: '12 kg', rpe: '9', note: '🏁 Finisher optionnel · 10-12 reps · Haltères · Prise neutre', hidden: true, supersetWith: 'next', restTimer: 0, swapWith: 'curl_lf' },
+      { id: 'curl_lf', name: 'Biceps Curl Machine (Life Fitness)', sets: 2, reps: 12, weight: '25 kg', rpe: '9', note: '🏁 Finisher optionnel · ⚙️ Calibration · 10-12 reps · Coudes calés sur le pupitre · Bras complètement tendu en bas', hidden: true, supersetWith: 'next', restTimer: 0, swapWith: 'curl_a_cable' },
       { id: 'tri_high', name: 'Triceps Poulie Haute', sets: 2, reps: 12, weight: '32.5 kg', rpe: '9', note: '10-12 reps · Barre · Coudes collés au corps', supersetStart: true, restTimer: 60 },
     ]
   },
@@ -2735,7 +2736,8 @@ const WORKOUTS = {
       { id: 'oiseau_b_cable', name: 'Oiseau Poulie Croisée', sets: 4, reps: 15, weight: '5 kg', rpe: '9', note: '⚙️ Calibration · 12-15 reps · Câbles croisés', hidden: true, restTimer: 60, swapWith: 'oiseau_b' },
       { id: 'shrugs_b', name: 'Shrugs Haltères', sets: 3, reps: 12, weight: '26 kg', rpe: '9', note: '10-12 reps · Pause 1s en haut · Étirement complet en bas', restTimer: 60, swapWith: 'shrugs_b_mach' },
       { id: 'shrugs_b_mach', name: 'Shrugs Machine', sets: 3, reps: 12, weight: '40 kg', rpe: '9', note: '⚙️ Calibration · Pause 1s en haut', hidden: true, restTimer: 60, swapWith: 'shrugs_b' },
-      { id: 'curl_cable', name: 'Curl Poulie Basse', sets: 2, reps: 12, weight: '40 kg', rpe: '9', note: '🏁 Finisher optionnel · 10-12 reps · Barre droite · Supination · Bras complètement tendu en bas', supersetWith: 'next', restTimer: 0 },
+      { id: 'curl_cable', name: 'Curl Poulie Basse', sets: 2, reps: 12, weight: '40 kg', rpe: '9', note: '🏁 Finisher optionnel · 10-12 reps · Barre droite · Supination · Bras complètement tendu en bas', supersetWith: 'next', restTimer: 0, swapWith: 'curl_lf' },
+      { id: 'curl_lf', name: 'Biceps Curl Machine (Life Fitness)', sets: 2, reps: 12, weight: '25 kg', rpe: '9', note: '🏁 Finisher optionnel · ⚙️ Calibration · 10-12 reps · Coudes calés sur le pupitre · Bras complètement tendu en bas', hidden: true, supersetWith: 'next', restTimer: 0, swapWith: 'curl_cable' },
       { id: 'tri_high', name: 'Triceps Poulie Haute', sets: 2, reps: 12, weight: '32.5 kg', rpe: '9', note: '10-12 reps · Barre · Coudes collés au corps', supersetWith: 'next', restTimer: 0, swapWith: 'tri_low' },
       { id: 'tri_low', name: 'Triceps Poulie Basse', sets: 2, reps: 12, weight: '32.5 kg', rpe: '9', hidden: true, supersetWith: 'next', restTimer: 0, swapWith: 'tri_high' },
       { id: 'tri_oh', name: 'Extension Nuque Poulie', sets: 2, reps: 12, weight: '15 kg', rpe: '9', note: '10-12 reps · Corde · Dos à la poulie · Étirement complet derrière la tête', supersetStart: true, restTimer: 60 },
@@ -2822,6 +2824,17 @@ function updateDeloadUI() {
   if (cb) cb.style.display = (!deloadMode && getBlockWeek() === 1) ? 'flex' : 'none';
 }
 
+// Finisher bras : superset ou exos séparés, choix mémorisé par salle
+function isArmSSOff() {
+  try { return !!(JSON.parse(localStorage.getItem('hugo_arm_ss_off') || '{}')[currentGym]); } catch (e) { return false; }
+}
+function toggleArmSS() {
+  let m = {};
+  try { m = JSON.parse(localStorage.getItem('hugo_arm_ss_off') || '{}'); } catch (e) {}
+  m[currentGym] = !m[currentGym];
+  try { localStorage.setItem('hugo_arm_ss_off', JSON.stringify(m)); } catch (e) {}
+  if (currentWorkout) renderExercises(WORKOUTS[currentWorkout]);
+}
 function setGym(g) {
   currentGym = g;
   try { localStorage.setItem('hugo_gym', g); } catch(e) {}
@@ -3537,8 +3550,11 @@ function renderExercises(w) {
   list.innerHTML = '';
 
   // Pre-build session data for all exercises (prérempli depuis la dernière séance si dispo)
+  const splitArms = currentWorkout !== 'bonus' && isArmSSOff();
   w.exercises.forEach((ex) => {
-    sessionData[ex.id] = { sets: [], name: ex.name, restTimer: ex.restTimer !== undefined ? ex.restTimer : 120 };
+    let rt = ex.restTimer !== undefined ? ex.restTimer : 120;
+    if (splitArms && ex.supersetWith && !(rt > 0)) rt = 60;
+    sessionData[ex.id] = { sets: [], name: ex.name, restTimer: rt };
     const lastEx = getExerciseHistory(ex.id, 1, currentGym)[0] || null;
     const lastDone = lastEx ? lastEx.sets.filter(s => s.done) : [];
     const effectiveSets = deloadMode ? Math.max(1, ex.sets - 1) : ex.sets;
@@ -3582,7 +3598,7 @@ function renderExercises(w) {
   let i = 0;
   while (i < visibleExercises.length) {
     const ex = visibleExercises[i];
-    if (ex.supersetWith) {
+    if (ex.supersetWith && !splitArms) {
       // Chaîne : on ajoute les exos suivants tant que le précédent a un supersetWith (superset = 2, triset = 3)
       const grp = [ex];
       let j = i + 1;
@@ -3601,6 +3617,7 @@ function renderExercises(w) {
 
   let globalEi = 0; // global exercise index for set IDs
   let ssCount = 0;  // superset numbering
+  let armBarShown = false;
 
   groups.forEach((group, gi) => {
     if (gi > 0) {
@@ -3612,6 +3629,15 @@ function renderExercises(w) {
 
     const isSS = group.type === 'superset';
     let ssNum = 0;
+
+    // Finisher bras séparé : barre pour remettre en superset
+    if (splitArms && !armBarShown && !isSS && group.exercises[0].supersetWith) {
+      armBarShown = true;
+      const bar = document.createElement('div');
+      bar.style.cssText = 'display:flex;align-items:center;gap:8px;margin:4px 0 8px;font-size:12px;color:var(--text-dim);';
+      bar.innerHTML = `<span>🏁 Finisher bras · exos séparés</span><span onclick="toggleArmSS()" style="margin-left:auto;padding:5px 10px;border-radius:10px;cursor:pointer;background:rgba(255,165,0,0.12);border:1px solid rgba(255,165,0,0.3);font-size:11px;font-weight:700;color:rgba(255,165,0,0.95);white-space:nowrap;">⇄ Superset</span>`;
+      list.appendChild(bar);
+    }
 
     // Wrapper that groups the blocks
     const wrapper = document.createElement('div');
@@ -3636,7 +3662,7 @@ function renderExercises(w) {
         <span class="ss-head-icon">\u21c5</span>
         <span class="ss-head-title">${group.exercises.length >= 3 ? 'Triset' : 'Superset'} ${ssNum}</span>
         ${isArmBlock ? '' : `<span class="ss-head-sub">sans repos entre ${group.exercises.length >= 3 ? 'A, B et C' : 'A et B'} \u00b7 ${totalRest}s apr\u00e8s</span>`}
-        ${armToggle}`;
+        ${armToggle}${currentWorkout !== 'bonus' ? `<span onclick="toggleArmSS()" style="margin-left:auto;padding:5px 10px;border-radius:10px;cursor:pointer;background:rgba(255,165,0,0.12);border:1px solid rgba(255,165,0,0.3);font-size:11px;font-weight:700;color:rgba(255,165,0,0.95);white-space:nowrap;">⇄ Séparer</span>` : ''}`;
       wrapper.appendChild(head);
       const inner = document.createElement('div');
       inner.className = 'ss-inner';
@@ -6335,7 +6361,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v50';
+const APP_VERSION = 'v51';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
