@@ -1749,11 +1749,13 @@
   #timer-mini.urgent #timer-mini-time { color: var(--red); }
 
   /* === Correctif iOS : éléments fixes calés sur la zone visible === */
-  #swap-menu-overlay, #phase-modal, #saved-logs-overlay, #add-meal-modal, .complete-overlay {
+  #swap-menu-overlay, #phase-modal, #saved-logs-overlay, #add-meal-modal {
     top: var(--vv-top, 0px) !important;
     bottom: auto !important;
     height: var(--vv-h, 100%) !important;
   }
+  /* Écran de fin : toujours plein écran (la hauteur « clavier ouvert » pouvait rester bloquée) */
+  .complete-overlay { top: 0 !important; bottom: 0 !important; height: 100vh !important; height: 100dvh !important; }
   .timer-overlay { bottom: var(--vv-bottom, 0px) !important; }
   #timer-mini { bottom: calc(24px + env(safe-area-inset-bottom) + var(--vv-bottom, 0px)) !important; }
   #swap-toast { bottom: calc(100px + var(--vv-bottom, 0px)) !important; }
@@ -1779,7 +1781,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v53</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v54</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -4274,10 +4276,15 @@ function finishWorkout() {
 
   document.getElementById('complete-sub').textContent = `${doneSets} séries complétées · ${w.name}${durationLabel ? ' · ⏱ ' + durationLabel : ''}`;
   document.getElementById('session-log-text').textContent = summary;
-  document.getElementById('complete-overlay').classList.add('visible');
+  try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
+  document.body.style.overflow = 'hidden';
+  const ovEl = document.getElementById('complete-overlay');
+  ovEl.classList.add('visible');
+  ovEl.scrollTop = 0;
 }
 
 function closeComplete() {
+  document.body.style.overflow = '';
   window._finishing = false;
   document.getElementById('complete-overlay').classList.remove('visible');
   showScreen('home');
@@ -6368,7 +6375,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v53';
+const APP_VERSION = 'v54';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
