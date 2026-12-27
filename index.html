@@ -1473,9 +1473,12 @@
     z-index: 200;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     text-align: center;
-    padding: 40px;
+    padding: calc(40px + env(safe-area-inset-top)) 24px calc(60px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
 
   .complete-overlay.visible { display: flex; }
@@ -1776,7 +1779,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v52</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v53</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -2642,6 +2645,9 @@
   <div class="complete-icon">💪</div>
   <div class="complete-title">Séance<br>Terminée</div>
   <div class="complete-sub" id="complete-sub">Belle session.</div>
+  <button onclick="copyLog()" style="width:100%;padding:14px;background:#1a1a1a;border:1px solid rgba(255,255,255,0.1);border-radius:12px;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;letter-spacing:1px;text-transform:uppercase;margin:14px 0 0;" id="copy-btn">
+    📋 Copier le log
+  </button>
 
   <!-- RPE selector -->
   <div style="width:100%;margin:16px 0 0;">
@@ -2671,9 +2677,6 @@
     <pre id="session-log-text" style="font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif,sans-serif;font-size:12px;color:#999;white-space:pre-wrap;line-height:1.7;"></pre>
   </div>
 
-  <button onclick="copyLog()" style="width:100%;padding:14px;background:#1a1a1a;border:1px solid rgba(255,255,255,0.1);border-radius:12px;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;" id="copy-btn">
-    📋 Copier le log
-  </button>
   <button class="complete-btn" onclick="closeComplete()">Retour à l'accueil</button>
 </div>
 
@@ -4236,7 +4239,7 @@ function finishWorkout() {
   } catch(e) {}
 
   // Build comparison vs previous same session
-  const prevSame = log.slice(1).find(e => e.id === currentWorkout);
+  const prevSame = log.slice(1).find(e => e.id === currentWorkout && (e.gym || 'celleneuve') === (entry.gym || 'celleneuve'));
   const compEl = document.getElementById('session-comparison');
   if (prevSame && compEl) {
     let compHTML = '<div style="font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:8px;">vs séance précédente</div>';
@@ -4246,7 +4249,7 @@ function finishWorkout() {
       if (!prevEx) return;
       const curWeight = Math.max(...(ex.sets.filter(s=>s.done).map(s=>parseFloat(s.weight)||0)), 0);
       const prevWeight = Math.max(...(prevEx.sets.filter(s=>s.done).map(s=>parseFloat(s.weight)||0)), 0);
-      if (curWeight === 0 && prevWeight === 0) return;
+      if (curWeight === 0 || prevWeight === 0) return;
       const diff = curWeight - prevWeight;
       const exDef = w.exercises.find(e => e.id === ex.id);
       const unit = exDef && exDef.weight.includes('côté') ? ' kg/côté' : exDef && exDef.weight.includes('main') ? ' kg/main' : ' kg';
@@ -6365,7 +6368,7 @@ function addRecipeToLog(i) {
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v52';
+const APP_VERSION = 'v53';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
