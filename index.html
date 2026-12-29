@@ -1804,7 +1804,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v55</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v56</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -6453,6 +6453,17 @@ const HYROX_STATIONS = [
   ['SkiErg', '1000 m'], ['Sled push', '50 m · ~150 kg'], ['Sled pull', '50 m · ~100 kg'], ['Burpee broad jumps', '80 m'],
   ['Rameur', '1000 m'], ['Farmers carry', '200 m · 2×24 kg'], ['Fentes sandbag', '100 m · 20 kg'], ['Wall balls', '100 · 6 kg']
 ];
+const HYROX_WARMUP = [
+  ['Footing très facile', '4 min'], ['Squats', '10'], ['Fentes marchées', '5 / jambe'], ['Balancements de jambe', '10 / jambe'],
+  ['Rotations d\'épaules', '10 / sens'], ['Pompes', '5'], ['Accélérations', '2 × 20 s']
+];
+const HYROX_WARMUP_DUO = [['Wall balls légers', '10'], ['Sled léger', '10 m']];
+function hyroxWarmup(s) {
+  if (s.id === 'w6f') return null;
+  if (s.type === 'Solo') return { time: '~8 min', steps: HYROX_WARMUP };
+  if (s.type === 'Duo') return { time: '~10 min', steps: HYROX_WARMUP.concat(HYROX_WARMUP_DUO) };
+  return { time: '~10 min, fini 10 min avant le départ', steps: HYROX_WARMUP };
+}
 let hyroxOpenId = null;
 
 function loadHyrox() {
@@ -6544,15 +6555,20 @@ function renderHyrox() {
 function hyroxDetailHTML(s) {
   const d = loadHyrox()[s.id] || {};
   const times = d.times || [];
+  const warm = hyroxWarmup(s);
+  const hxRow = x => `<div class="hx-row"><div class="hx-title" style="font-weight:500;">${x[0]}</div><div class="hx-val">${x[1]}</div></div>`;
   return `
     <div style="padding:4px 4px 16px;">
       <div class="hx-sub" style="margin:0 0 4px;color:#ffd60a;font-weight:600;">${hyroxDate(s.date)} · ${s.type}</div>
       <div style="font-size:26px;font-weight:700;letter-spacing:-0.5px;">${s.name}</div>
       <div class="hx-sub">${s.time}${s.target ? ' · ' + s.target + '/km' : ''}</div>
     </div>
+    ${warm ? `
+    <div class="hx-label" style="margin-top:0;">Échauffement · ${warm.time}</div>
+    <div class="hx-card">${warm.steps.map(hxRow).join('')}</div>
+    <div class="hx-label">Séance</div>` : ''}
     <div class="hx-card">
-      ${s.km && s.type !== 'Course' ? '<div class="hx-row"><div class="hx-title" style="font-weight:500;">Échauffement</div><div class="hx-val">6-8 min + mobilité</div></div>' : ''}
-      ${hyroxSteps(s).map(x => `<div class="hx-row"><div class="hx-title" style="font-weight:500;">${x[0]}</div><div class="hx-val">${x[1]}</div></div>`).join('')}
+      ${hyroxSteps(s).map(hxRow).join('')}
     </div>
     ${s.tip ? `<div class="hx-sub" style="padding:0 4px 4px;">${s.tip}</div>` : ''}
     ${s.km ? `
@@ -6610,7 +6626,7 @@ function copyHyrox(id, btn) {
 }
 
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v55';
+const APP_VERSION = 'v56';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
