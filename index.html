@@ -1761,6 +1761,29 @@
   #swap-toast { bottom: calc(100px + var(--vv-bottom, 0px)) !important; }
   #bottom-nav { bottom: calc(20px + env(safe-area-inset-bottom) + var(--vv-bottom, 0px)) !important; }
   #abs-floating-bar { bottom: calc(20px + var(--vv-bottom, 0px)) !important; }
+
+  /* HYROX */
+  #hyrox-content { padding: 16px 16px calc(48px + env(safe-area-inset-bottom)); }
+  .hx-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.11); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+  .hx-label { font-size: 13px; font-weight: 600; color: var(--text-mid); margin: 20px 4px 8px; }
+  .hx-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+  .hx-row:first-child { border-top: none; padding-top: 0; }
+  .hx-row:last-child { padding-bottom: 0; }
+  .hx-tap { cursor: pointer; }
+  .hx-tap:active { opacity: 0.6; }
+  .hx-title { font-size: 16px; font-weight: 600; color: var(--text); letter-spacing: -0.2px; }
+  .hx-sub { font-size: 13px; color: var(--text-mid); margin-top: 3px; line-height: 1.4; }
+  .hx-check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #0a0a0f; }
+  .hx-check.on { background: var(--green); border-color: var(--green); }
+  .hx-val { font-size: 14px; font-weight: 600; color: #ffd60a; text-align: right; flex-shrink: 0; max-width: 50%; }
+  .hx-input { width: 92px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 17px; font-family: inherit; color: var(--text); outline: none; text-align: center; font-variant-numeric: tabular-nums; }
+  .hx-input:focus, .hx-note:focus { border-color: #ffd60a; }
+  .hx-note { width: 100%; min-height: 76px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 16px; font-family: inherit; color: var(--text); outline: none; resize: vertical; }
+  .hx-rpe { display: flex; gap: 6px; }
+  .hx-rpe button { flex: 1; height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface2); color: var(--text-mid); font-size: 16px; font-weight: 600; font-family: inherit; }
+  .hx-rpe button.on { background: #ffd60a; border-color: #ffd60a; color: #0a0a0f; }
+  .hx-btn { width: 100%; padding: 15px; border: none; border-radius: 14px; background: #ffd60a; color: #0a0a0f; font-size: 16px; font-weight: 600; font-family: inherit; margin-bottom: 10px; cursor: pointer; }
+  .hx-btn.alt { background: rgba(255,255,255,0.09); color: var(--text); }
 </style>
 </head>
 <body>
@@ -1781,7 +1804,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:5px;">Programme actif</div>
           <div style="font-size:20px;font-weight:600;color:var(--text);letter-spacing:-0.3px;">Phase 5 · Bloc Volume</div>
-          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v54</span></div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">Hypertrophie · 10-15 reps <span style="opacity:0.5;">· v55</span></div>
         </div>
         <div style="text-align:right;">
           <div id="prog-week-num" style="font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1;">—</div>
@@ -1938,7 +1961,7 @@
 
 <!-- FIXED BOTTOM NAV -->
 <div id="bottom-nav" style="position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:380px;z-index:50;">
-  <div style="background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.18);border-radius:999px;padding:14px 28px;backdrop-filter:blur(60px) saturate(200%);-webkit-backdrop-filter:blur(60px) saturate(200%);box-shadow:0 8px 32px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.25),inset 0 -1px 0 rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:space-between;">
+  <div style="background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.18);border-radius:999px;padding:14px 20px;backdrop-filter:blur(60px) saturate(200%);-webkit-backdrop-filter:blur(60px) saturate(200%);box-shadow:0 8px 32px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.25),inset 0 -1px 0 rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:space-between;">
 
     <div onclick="showScreen('history')" style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;" ontouchstart="this.style.opacity=0.5" ontouchend="this.style.opacity=1">
       <div style="font-size:17px;font-weight:700;color:var(--accent);" id="total-sessions">0</div>
@@ -1957,6 +1980,13 @@
     <div onclick="showScreen('weight')" style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;" ontouchstart="this.style.opacity=0.5" ontouchend="this.style.opacity=1">
       <div style="font-size:17px;font-weight:700;color:var(--accent);" id="current-weight-display">—</div>
       <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.5px;font-weight:500;">Poids</div>
+    </div>
+
+    <div style="width:1px;height:28px;background:rgba(255,255,255,0.1);"></div>
+
+    <div id="nav-hyrox" onclick="showScreen('hyrox')" style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;" ontouchstart="this.style.opacity=0.5" ontouchend="this.style.opacity=1">
+      <div style="font-size:20px;">🏃</div>
+      <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.5px;font-weight:500;">Hyrox</div>
     </div>
 
     <div style="width:1px;height:28px;background:rgba(255,255,255,0.1);"></div>
@@ -2290,6 +2320,15 @@
     <!-- History list -->
     <div id="weight-history-list"></div>
   </div>
+</div>
+
+<!-- HYROX SCREEN -->
+<div class="screen" id="hyrox">
+  <div class="progress-header">
+    <div class="back-btn" onclick="hyroxBack()">‹</div>
+    <div class="progress-title">Hyrox</div>
+  </div>
+  <div id="hyrox-content"></div>
 </div>
 
 <!-- NUTRITION SCREEN -->
@@ -2884,7 +2923,7 @@ function loadLog() {
 }
 
 // ---- Export / Import de toutes les données ----
-const BACKUP_KEYS = ['hugo_log', 'hugo_saved_logs', 'hugo_weights', 'hugo_nutri', 'hugo_nutri_targets', 'hugo_gym'];
+const BACKUP_KEYS = ['hugo_log', 'hugo_saved_logs', 'hugo_weights', 'hugo_nutri', 'hugo_nutri_targets', 'hugo_gym', 'hugo_hyrox'];
 
 function exportAllData() {
   const data = { app: 'hugo-salle', version: 1, exportedAt: new Date().toISOString() };
@@ -2969,6 +3008,7 @@ function showScreen(id) {
   if (id === 'progress') renderProgress();
   if (id === 'weight') renderWeightScreen();
   if (id === 'abs') renderAbs();
+  if (id === 'hyrox') { hyroxOpenId = null; renderHyrox(); }
   if (id === 'home') { updateHomeStats(); updateProgramWeek(); }
   const nav = document.getElementById('bottom-nav');
   if (nav) nav.style.display = id === 'home' ? 'block' : 'none';
@@ -6374,8 +6414,203 @@ function addRecipeToLog(i) {
   const btn = document.querySelector(`#recipe-detail-${i} button`);
   if (btn) { btn.textContent = '✅ Ajouté !'; setTimeout(() => { btn.textContent = '+ Ajouter au log du jour'; }, 2000); }
 }
+// ===== HYROX — Toulouse, duo Open, 3 février 2027 =====
+const HYROX_RACE = '2027-02-03';
+// km : nombre de chronos à saisir · steps : [quoi, combien]
+const HYROX_PLAN = [
+  { week: 'Semaine 1', gym: 'Muscu normale', sessions: [
+    { id: 'w1s', date: '2026-12-30', type: 'Solo', name: '4 tours course + station', km: 4, target: '5:30', time: '~45 min · RPE 7',
+      steps: [['1 km + SkiErg', '500 m'], ['1 km + Farmers carry', '100 m · 2×24 kg'], ['1 km + Rameur', '500 m'], ['1 km + Burpee broad jumps', '20 m']] },
+    { id: 'w1d', date: '2027-01-02', type: 'Duo', name: 'Séance habituelle', km: 0, time: 'Avec ton pote',
+      steps: [['Votre séance Hyrox', 'comme d\'habitude']], tip: 'Note tes charges de sled, chariot inclus : ce sera la base pour monter.' } ] },
+  { week: 'Semaine 2', gym: 'Muscu normale', sessions: [
+    { id: 'w2s', date: '2027-01-06', type: 'Solo', name: '4 tours, stations plus longues', km: 4, target: '5:30', time: '~50 min · RPE 7',
+      steps: [['1 km + SkiErg', '500 m'], ['1 km + Farmers carry', '200 m · 2×24 kg'], ['1 km + Rameur', '500 m'], ['1 km + Burpee broad jumps', '40 m']] },
+    { id: 'w2d', date: '2027-01-09', type: 'Duo', name: '4 km + stations jambes', km: 4, time: 'Avec ton pote · stations partagées',
+      steps: [['1 km + Sled push', '50 m'], ['1 km + Sled pull', '50 m'], ['1 km + Fentes sandbag', '50 m · 20 kg'], ['1 km + Wall balls', '50 · 6 kg']], tip: 'Monte le sled seulement si vous passez 10 m sans vous arrêter.' } ] },
+  { week: 'Semaine 3', gym: 'Deload muscu', sessions: [
+    { id: 'w3s', date: '2027-01-13', type: 'Solo', name: '5 tours course + station', km: 5, target: '5:30', time: '~55 min · RPE 7',
+      steps: [['1 km + SkiErg', '500 m'], ['1 km + Farmers carry', '200 m · 2×24 kg'], ['1 km + Rameur', '500 m'], ['1 km + Burpee broad jumps', '40 m'], ['1 km + SkiErg', '500 m']] },
+    { id: 'w3d', date: '2027-01-16', type: 'Duo', name: 'Demi-Hyrox', km: 4, time: 'Avec ton pote · stations partagées',
+      steps: [['1 km + SkiErg', '1000 m'], ['1 km + Sled push', '50 m'], ['1 km + Sled pull', '50 m'], ['1 km + Burpee broad jumps', '80 m']], tip: 'Rapprochez-vous des charges de course sur le sled.' } ] },
+  { week: 'Semaine 4', gym: 'Muscu normale, Lower B sans fentes bulgares', sessions: [
+    { id: 'w4s', date: '2027-01-20', type: 'Solo', name: '5 tours, allure plus rapide', km: 5, target: '5:20', time: '~55 min · RPE 7-8',
+      steps: [['1 km + SkiErg', '500 m'], ['1 km + Farmers carry', '200 m · 2×24 kg'], ['1 km + Rameur', '500 m'], ['1 km + Burpee broad jumps', '40 m'], ['1 km + SkiErg', '500 m']] },
+    { id: 'w4d', date: '2027-01-23', type: 'Duo', name: 'Simulation complète', km: 8, time: '8 km + 8 stations, charges de course',
+      steps: 'race', tip: 'Teste ton repas d\'avant course, 3 h avant.' } ] },
+  { week: 'Semaine 5 · affûtage', gym: 'Moitié moins de séries. Dernier Lower lundi 25, pas de Lower B.', sessions: [
+    { id: 'w5s', date: '2027-01-27', type: 'Solo', name: '3 tours, allure course', km: 3, target: '5:20', time: '~30 min · RPE 7',
+      steps: [['1 km + SkiErg', '500 m'], ['1 km + Farmers carry', '100 m · 2×24 kg'], ['1 km + Rameur', '500 m']] },
+    { id: 'w5d', date: '2027-01-30', type: 'Duo', name: 'Rappel des relais', km: 2, time: 'Avec ton pote · sans forcer',
+      steps: [['1 km + Sled push', '25 m'], ['1 km + Wall balls', '30 · 6 kg']], tip: 'Le but est de répéter vos relais, pas de vous fatiguer.' } ] },
+  { week: 'Semaine 6 · course', gym: 'Pas de muscu avant la course', sessions: [
+    { id: 'w6f', date: '2027-02-01', type: 'Solo', name: 'Footing de réveil', km: 0, time: 'Très facile',
+      steps: [['Footing', '15-20 min'], ['Accélérations', '3 × 20 s']], tip: 'Mardi : repos, glucides, peu de fibres le soir, coucher tôt.' },
+    { id: 'race', date: HYROX_RACE, type: 'Course', name: 'Hyrox Toulouse', km: 8, time: 'Duo Open · MEETT',
+      steps: 'race', tip: 'Pars 5 à 10 s plus lentement que ton allure cible sur le premier km.' } ] }
+];
+const HYROX_STATIONS = [
+  ['SkiErg', '1000 m'], ['Sled push', '50 m · ~150 kg'], ['Sled pull', '50 m · ~100 kg'], ['Burpee broad jumps', '80 m'],
+  ['Rameur', '1000 m'], ['Farmers carry', '200 m · 2×24 kg'], ['Fentes sandbag', '100 m · 20 kg'], ['Wall balls', '100 · 6 kg']
+];
+let hyroxOpenId = null;
+
+function loadHyrox() {
+  try { return JSON.parse(localStorage.getItem('hugo_hyrox') || '{}') || {}; } catch (e) { return {}; }
+}
+function updateHyrox(id, patch) {
+  const all = loadHyrox();
+  all[id] = Object.assign({}, all[id], patch);
+  try { localStorage.setItem('hugo_hyrox', JSON.stringify(all)); } catch (e) { storageError(); }
+}
+function hyroxSessions() { return HYROX_PLAN.flatMap(w => w.sessions); }
+function hyroxFind(id) { return hyroxSessions().find(s => s.id === id); }
+function hyroxSteps(s) { return s.steps === 'race' ? HYROX_STATIONS.map(x => ['1 km + ' + x[0], x[1]]) : s.steps; }
+function hyroxDay(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+function hyroxDaysTo(iso) { const n = new Date(); return Math.round((hyroxDay(iso) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000); }
+function hyroxDate(iso) { return hyroxDay(iso).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }); }
+
+// « 530 », « 5:30 » ou « 5.30 » → secondes
+function hyroxSecs(v) {
+  const t = String(v || '').trim();
+  let m = t.match(/^(\d{1,2})[:.,'](\d{2})$/) || t.match(/^(\d{1,2})(\d{2})$/);
+  return m && +m[2] < 60 ? +m[1] * 60 + +m[2] : null;
+}
+function hyroxFmt(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+
+function hyroxSummary(s) {
+  const times = ((loadHyrox()[s.id] || {}).times || []).map(hyroxSecs);
+  const ok = times.filter(t => t !== null);
+  if (!ok.length) return '';
+  let out = 'Moyenne ' + hyroxFmt(ok.reduce((a, b) => a + b, 0) / ok.length) + '/km';
+  const first = times[0], last = times[s.km - 1];
+  if (s.km > 1 && first != null && last != null) {
+    const d = last - first;
+    out += ' · dernier km ' + (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(d) + ' s' + (d > 10 ? ' : parti trop vite' : '');
+  }
+  return out;
+}
+
+function hyroxBack() {
+  if (hyroxOpenId) { hyroxOpenId = null; renderHyrox(); window.scrollTo(0, 0); }
+  else showScreen('home');
+}
+function openHyrox(id) { hyroxOpenId = id; renderHyrox(); window.scrollTo(0, 0); }
+
+function renderHyrox() {
+  const el = document.getElementById('hyrox-content');
+  if (hyroxOpenId) { el.innerHTML = hyroxDetailHTML(hyroxFind(hyroxOpenId)); return; }
+  const data = loadHyrox(), all = hyroxSessions();
+  const isDone = s => !!(data[s.id] || {}).done;
+  const left = hyroxDaysTo(HYROX_RACE);
+  const next = all.find(s => !isDone(s) && hyroxDaysTo(s.date) >= 0);
+  const nextIn = next ? hyroxDaysTo(next.date) : 0;
+  const when = nextIn === 0 ? 'Aujourd\'hui' : nextIn === 1 ? 'Demain' : next ? hyroxDate(next.date) : '';
+  const row = s => `
+    <div class="hx-row hx-tap" onclick="openHyrox('${s.id}')">
+      <div>
+        <div class="hx-title">${s.name}</div>
+        <div class="hx-sub">${hyroxDate(s.date)} · ${s.type}${hyroxSummary(s) ? '<br>' + hyroxSummary(s) : ''}</div>
+      </div>
+      <div class="hx-check ${isDone(s) ? 'on' : ''}">${isDone(s) ? '✓' : ''}</div>
+    </div>`;
+  el.innerHTML = `
+    <div class="hx-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <div class="hx-title" style="font-size:20px;">Hyrox Toulouse</div>
+        <div class="hx-sub">Mercredi 3 février · Duo Open<br>${all.filter(isDone).length} / ${all.length} séances faites</div>
+      </div>
+      <div style="font-size:34px;font-weight:700;color:#ffd60a;letter-spacing:-1px;white-space:nowrap;">${left > 0 ? 'J-' + left : left === 0 ? 'Jour J' : 'Fini'}</div>
+    </div>
+    ${next ? `
+    <div class="hx-card hx-tap" onclick="openHyrox('${next.id}')" style="background:rgba(255,214,10,0.1);border-color:rgba(255,214,10,0.3);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <div class="hx-sub" style="margin:0 0 3px;color:#ffd60a;font-weight:600;">${when} · ${next.type}</div>
+        <div class="hx-title">${next.name}</div>
+        <div class="hx-sub">${next.time}</div>
+      </div>
+      <div style="font-size:22px;color:#ffd60a;">›</div>
+    </div>` : ''}
+    ${HYROX_PLAN.map(w => `
+      <div class="hx-label">${w.week}<div style="font-weight:400;color:var(--text-dim);margin-top:2px;">${w.gym}</div></div>
+      <div class="hx-card">${w.sessions.map(row).join('')}</div>`).join('')}
+    <div class="hx-label">Stations de la course, à partager</div>
+    <div class="hx-card">
+      ${HYROX_STATIONS.map(x => `<div class="hx-row"><div class="hx-title" style="font-weight:500;">${x[0]}</div><div class="hx-val">${x[1]}</div></div>`).join('')}
+    </div>
+    <div class="hx-sub" style="padding:0 4px;">1 km de course à deux avant chaque station. Charges de sled chariot inclus, à vérifier dans le règlement.</div>`;
+}
+
+function hyroxDetailHTML(s) {
+  const d = loadHyrox()[s.id] || {};
+  const times = d.times || [];
+  return `
+    <div style="padding:4px 4px 16px;">
+      <div class="hx-sub" style="margin:0 0 4px;color:#ffd60a;font-weight:600;">${hyroxDate(s.date)} · ${s.type}</div>
+      <div style="font-size:26px;font-weight:700;letter-spacing:-0.5px;">${s.name}</div>
+      <div class="hx-sub">${s.time}${s.target ? ' · ' + s.target + '/km' : ''}</div>
+    </div>
+    <div class="hx-card">
+      ${s.km && s.type !== 'Course' ? '<div class="hx-row"><div class="hx-title" style="font-weight:500;">Échauffement</div><div class="hx-val">6-8 min + mobilité</div></div>' : ''}
+      ${hyroxSteps(s).map(x => `<div class="hx-row"><div class="hx-title" style="font-weight:500;">${x[0]}</div><div class="hx-val">${x[1]}</div></div>`).join('')}
+    </div>
+    ${s.tip ? `<div class="hx-sub" style="padding:0 4px 4px;">${s.tip}</div>` : ''}
+    ${s.km ? `
+    <div class="hx-label">Chronos au km</div>
+    <div class="hx-card">
+      ${Array.from({ length: s.km }, (_, i) => `
+        <div class="hx-row">
+          <label class="hx-title" style="font-weight:500;" for="hx-km-${i}">Km ${i + 1}</label>
+          <input class="hx-input" id="hx-km-${i}" inputmode="numeric" maxlength="5" placeholder="${s.target || '5:30'}" value="${esc(times[i] || '')}" onchange="setHyroxTime('${s.id}',${i},this)">
+        </div>`).join('')}
+      <div id="hx-summary" class="hx-row hx-sub" style="margin:0;">${hyroxSummary(s) || 'Tape 530 pour 5:30.'}</div>
+    </div>` : ''}
+    <div class="hx-label">RPE</div>
+    <div class="hx-rpe">${[5, 6, 7, 8, 9, 10].map(n => `<button class="${d.rpe === n ? 'on' : ''}" onclick="setHyroxRpe('${s.id}',${n},this)">${n}</button>`).join('')}</div>
+    <div class="hx-label">Notes</div>
+    <textarea class="hx-note" placeholder="Charges, station difficile, ressenti…" oninput="updateHyrox('${s.id}',{note:this.value})">${esc(d.note || '')}</textarea>
+    <div style="height:16px;"></div>
+    <button class="hx-btn ${d.done ? 'alt' : ''}" onclick="toggleHyroxDone('${s.id}')">${d.done ? 'Marquer comme non faite' : 'Séance terminée'}</button>
+    <button class="hx-btn alt" onclick="copyHyrox('${s.id}',this)">Copier pour Claude</button>`;
+}
+
+function setHyroxTime(id, i, input) {
+  const sec = hyroxSecs(input.value);
+  input.value = sec === null ? '' : hyroxFmt(sec);
+  const times = ((loadHyrox()[id] || {}).times || []).slice();
+  times[i] = input.value;
+  updateHyrox(id, { times: Array.from(times, t => t || '') });
+  document.getElementById('hx-summary').textContent = hyroxSummary(hyroxFind(id)) || 'Tape 530 pour 5:30.';
+}
+function setHyroxRpe(id, n, btn) {
+  const rpe = (loadHyrox()[id] || {}).rpe === n ? null : n;
+  updateHyrox(id, { rpe });
+  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn && rpe !== null));
+}
+function toggleHyroxDone(id) {
+  const done = !(loadHyrox()[id] || {}).done;
+  updateHyrox(id, { done });
+  if (done) hyroxOpenId = null;
+  renderHyrox();
+  window.scrollTo(0, 0);
+}
+function hyroxText(id) {
+  const s = hyroxFind(id), d = loadHyrox()[id] || {};
+  const lines = [`Hyrox ${s.type} — ${s.name} (${hyroxDate(s.date)})`];
+  hyroxSteps(s).forEach(x => lines.push(`- ${x[0]} : ${x[1]}`));
+  if ((d.times || []).some(Boolean)) lines.push('Chronos : ' + d.times.map((t, i) => `km ${i + 1} ${t || '—'}`).join(', '), hyroxSummary(s));
+  if (d.rpe) lines.push('RPE ' + d.rpe);
+  if (d.note) lines.push('Notes : ' + d.note);
+  return lines.join('\n');
+}
+function copyHyrox(id, btn) {
+  const show = t => { btn.textContent = t; setTimeout(() => { btn.textContent = 'Copier pour Claude'; }, 2000); };
+  if (!navigator.clipboard) { show('Copie impossible'); return; }
+  navigator.clipboard.writeText(hyroxText(id)).then(() => show('Copié'), () => show('Copie impossible'));
+}
+
 // ---- PWA : service worker (offline) + mise à jour automatique ----
-const APP_VERSION = 'v54';
+const APP_VERSION = 'v55';
 async function checkForAppUpdate() {
   if (!location.protocol.startsWith('http')) return;
   try {
